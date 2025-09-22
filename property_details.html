@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Details - Basa Khuji</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .property-details {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .property-image {
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .property-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .property-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .property-content {
+            padding: 2rem;
+        }
+
+        .property-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .property-address {
+            color: #7f8c8d;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .property-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ff6b6b;
+            margin-bottom: 1.5rem;
+        }
+
+        .property-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .property-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #555;
+            font-size: 1rem;
+        }
+
+        .property-feature i {
+            color: #3498db;
+            font-size: 1.2rem;
+        }
+
+        .property-description {
+            margin-bottom: 2rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .property-amenities {
+            margin-bottom: 2rem;
+        }
+
+        .amenity-tag {
+            display: inline-block;
+            background: #e8f5e8;
+            color: #27ae60;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            margin: 0.2rem;
+        }
+
+        .property-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #ff6b6b;
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            background: #ff5252;
+        }
+
+        .btn-secondary {
+            background: #e74c3c;
+            color: white;
+            flex: 1;
+        }
+
+        .btn-secondary:hover {
+            background: #c0392b;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 4rem;
+            font-size: 1.2rem;
+            color: #7f8c8d;
+        }
+
+        .loading i {
+            animation: spin 1s linear infinite;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 15% auto;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .modal h2 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .modal input {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .modal .btn-row {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        .modal .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal .btn-cancel {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .modal .btn-cancel:hover {
+            background: #7f8c8d;
+        }
+
+        .modal .btn-confirm {
+            background: #27ae60;
+            color: white;
+        }
+
+        .modal .btn-confirm:hover {
+            background: #229954;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 5px;
+            border: 1px solid #c3e6cb;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: #ff6b6b;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #ff6b6b;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: background 0.3s;
+        }
+
+        .footer-social a:hover {
+            background: #ff6b6b;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .property-image {
+                height: 300px;
+            }
+            
+            .property-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-home"></i>
+                <h1>Basa Khuji</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="homepage.html">Home</a></li>
+                    <li><a href="homepage.html">Properties</a></li>
+                    <li><a href="#">Agents</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="property-details" id="property-details">
+            <div class="loading">
+                <i class="fas fa-spinner"></i> Loading property details...
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Complete Your Booking</h2>
+            <p>Please enter your transaction ID to complete the booking.</p>
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i> Property booked successfully!
+            </div>
+            <input type="text" id="transactionId" placeholder="Enter Transaction ID" maxlength="100">
+            <div class="btn-row">
+                <button class="btn btn-cancel" id="cancelBooking">Cancel</button>
+                <button class="btn btn-confirm" id="confirmBooking">Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>Basa Khuji is a leading real estate platform helping people find their perfect home since 2010. We have thousands of listings across the country.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="homepage.html">Home</a></li>
+                    <li><a href="homepage.html">Properties</a></li>
+                    <li><a href="#">Agents</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Main Street, City, Country</li>
+                    <li><i class="fas fa-phone"></i> +1 234 567 8900</li>
+                    <li><i class="fas fa-envelope"></i> info@basakhuji.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Basa Khuji. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Check if user is logged in
+        const userEmail = localStorage.getItem("userEmail");
+        const isLoggedIn = !!userEmail;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const propertyId = urlParams.get('id');
+            
+            if (propertyId) {
+                fetchPropertyDetails(propertyId);
+            } else {
+                document.getElementById('property-details').innerHTML = '<div class="loading">Invalid property ID</div>';
+            }
+
+            // Modal functionality
+            const modal = document.getElementById('bookingModal');
+            const closeBtn = document.querySelector('.close');
+            const cancelBtn = document.getElementById('cancelBooking');
+            
+            closeBtn.addEventListener('click', () => modal.style.display = 'none');
+            cancelBtn.addEventListener('click', () => modal.style.display = 'none');
+            
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) modal.style.display = 'none';
+            });
+        });
+
+        function fetchPropertyDetails(id) {
+            const formData = new FormData();
+            formData.append('action', 'fetch_property');
+            formData.append('id', id);
+            
+            fetch('http://192.168.0.105/basa_khuji/properties_handler.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    displayPropertyDetails(data.property);
+                } else {
+                    document.getElementById('property-details').innerHTML = '<div class="loading">Error loading property: ' + data.message + '</div>';
+                }
+            })
+            .catch(error => {
+                document.getElementById('property-details').innerHTML = '<div class="loading">Error loading property. Please try again.</div>';
+                console.error('Error:', error);
+            });
+        }
+
+        function displayPropertyDetails(property) {
+            const propertyDetails = document.getElementById('property-details');
+            
+            // Format price
+            const formattedPrice = new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                minimumFractionDigits: 0
+            }).format(property.rent_amount);
+            
+            // Amenities
+            const amenities = property.amenities ? property.amenities.split(',') : [];
+            const amenitiesHtml = amenities.map(amenity => 
+                `<div class="property-feature"><i class="fas fa-check-circle"></i> ${amenity.trim()}</div>`
+            ).join('');
+
+            // Check if property is already in wishlist
+            const isInWishlist = checkIfInWishlist(property.id);
+
+            propertyDetails.innerHTML = `
+                <div class="property-image">
+                    <img src="${property.photos ? property.photos : 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80'}" alt="${property.title}">
+                </div>
+                <div class="property-content">
+                    <h2 class="property-title">${property.title}</h2>
+                    <p class="property-address"><i class="fas fa-map-marker-alt"></i> ${property.address}, ${property.city}, ${property.state} ${property.zip_code}</p>
+                    <div class="property-price">${formattedPrice}<span>/month</span></div>
+                    <div class="property-features">
+                        <div class="property-feature"><i class="fas fa-bed"></i> ${property.bedrooms} Bedrooms</div>
+                        <div class="property-feature"><i class="fas fa-bath"></i> ${property.bathrooms} Bathrooms</div>
+                        <div class="property-feature"><i class="fas fa-ruler-combined"></i> ${property.square_feet} sq ft</div>
+                    </div>
+                    <p class="property-description">${property.description}</p>
+                    <div class="property-features">
+                        ${amenitiesHtml}
+                    </div>
+                    <div class="property-actions">
+                        <button class="btn btn-primary" id="book-property">Book Property</button>
+                        <button class="btn btn-secondary" id="add-wishlist" data-id="${property.id}" data-in-wishlist="${isInWishlist}">
+                            <i class="far fa-heart"></i> ${isInWishlist ? 'Remove from Wishlist' : 'Add to Wishlist'}
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            // Add event listeners to buttons
+            document.getElementById('book-property').addEventListener('click', function() {
+                if (!isLoggedIn) {
+                    alert('Please log in to book a property');
+                    window.location.href = 'registration_login.html';
+                    return;
+                }
+                showBookingModal(property.id);
+            });
+
+            const wishlistBtn = document.getElementById('add-wishlist');
+            wishlistBtn.addEventListener('click', function() {
+                if (!isLoggedIn) {
+                    alert('Please log in to add properties to wishlist');
+                    window.location.href = 'registration_login.html';
+                    return;
+                }
+                
+                const propertyId = this.dataset.id;
+                const isInWishlist = this.dataset.inWishlist === 'true';
+                
+                if (isInWishlist) {
+                    removeFromWishlist(propertyId, userEmail, this);
+                } else {
+                    addToWishlist(propertyId, userEmail, this);
+                }
+            });
+        }
+
+        function showBookingModal(propertyId) {
+            const modal = document.getElementById('bookingModal');
+            const transactionInput = document.getElementById('transactionId');
+            const successMessage = document.getElementById('successMessage');
+            const confirmBtn = document.getElementById('confirmBooking');
+            
+            // Reset modal
+            transactionInput.value = '';
+            successMessage.style.display = 'none';
+            confirmBtn.disabled = false;
+            confirmBtn.textContent = 'Confirm Booking';
+            
+            modal.style.display = 'block';
+            
+            // Add event listener for confirm button
+            confirmBtn.onclick = function() {
+                const transactionId = transactionInput.value.trim();
+                
+                if (!transactionId) {
+                    alert('Please enter a transaction ID');
+                    return;
+                }
+                
+                // Disable button during processing
+                confirmBtn.disabled = true;
+                confirmBtn.textContent = 'Processing...';
+                
+                // Book the property
+                bookProperty(propertyId, transactionId);
+            };
+        }
+
+        function bookProperty(propertyId, transactionId) {
+            const formData = new FormData();
+            formData.append('action', 'book_property');
+            formData.append('user_email', userEmail);
+            formData.append('property_id', propertyId);
+            formData.append('transaction_id', transactionId);
+            
+            fetch('http://192.168.0.105/basa_khuji/properties_handler.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                const modal = document.getElementById('bookingModal');
+                const successMessage = document.getElementById('successMessage');
+                const confirmBtn = document.getElementById('confirmBooking');
+                
+                if (data.success) {
+                    successMessage.style.display = 'block';
+                    confirmBtn.textContent = 'Booking Successful!';
+                    confirmBtn.disabled = true;
+                    
+                    // Close modal after 2 seconds and redirect to homepage
+                    setTimeout(() => {
+                        modal.style.display = 'none';
+                        alert('Property booked successfully! Redirecting to homepage...');
+                        window.location.href = 'homepage.html';
+                    }, 2000);
+                } else {
+                    alert('Booking failed: ' + data.message);
+                    confirmBtn.disabled = false;
+                    confirmBtn.textContent = 'Confirm Booking';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Booking failed. Please try again.');
+                document.getElementById('confirmBooking').disabled = false;
+                document.getElementById('confirmBooking').textContent = 'Confirm Booking';
+            });
+        }
+
+        function addToWishlist(propertyId, userEmail, buttonElement) {
+            const formData = new FormData();
+            formData.append('action', 'add_to_wishlist');
+            formData.append('user_email', userEmail);
+            formData.append('property_id', propertyId);
+            
+            fetch('http://192.168.0.105/basa_khuji/properties_handler.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                    // Update button
+                    buttonElement.innerHTML = '<i class="fas fa-heart"></i> Remove from Wishlist';
+                    buttonElement.dataset.inWishlist = 'true';
+                    buttonElement.style.background = '#e74c3c';
+                    buttonElement.style.color = 'white';
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error adding to wishlist. Please try again.');
+            });
+        }
+
+        function removeFromWishlist(propertyId, userEmail, buttonElement) {
+            const formData = new FormData();
+            formData.append('action', 'remove_from_wishlist');
+            formData.append('user_email', userEmail);
+            formData.append('property_id', propertyId);
+            
+            fetch('http://192.168.0.105/basa_khuji/properties_handler.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                    // Update button
+                    buttonElement.innerHTML = '<i class="far fa-heart"></i> Add to Wishlist';
+                    buttonElement.dataset.inWishlist = 'false';
+                    buttonElement.style.background = '';
+                    buttonElement.style.color = '';
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error removing from wishlist. Please try again.');
+            });
+        }
+
+        function checkIfInWishlist(propertyId) {
+            // For demo purposes, return false
+            // In a real app, you'd check the database
+            return false;
+        }
+    </script>
+</body>
+</html>

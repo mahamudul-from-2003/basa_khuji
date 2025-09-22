@@ -1,0 +1,371 @@
+[22-Sep-2025 08:06:42 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 08:06:42 Europe/Berlin] Method: POST
+[22-Sep-2025 08:06:42 Europe/Berlin] POST Data Received: Array
+(
+    [action] => login
+    [email] => tamimjustcse21@gmail.com
+    [password] => 12345678
+)
+
+[22-Sep-2025 08:06:42 Europe/Berlin] Attempting login for: tamimjustcse21@gmail.com
+[22-Sep-2025 08:06:42 Europe/Berlin] ✅ Login successful for: tamimjustcse21@gmail.com
+[22-Sep-2025 08:09:11 Europe/Berlin] === PROPERTY SAVE REQUEST ===
+[22-Sep-2025 08:09:11 Europe/Berlin] Method: POST
+[22-Sep-2025 08:09:11 Europe/Berlin] POST Data: Array
+(
+    [user_id] => 1
+    [property-title] => SMR 530
+    [property-type] => apartment
+    [bedrooms] => 4
+    [bathrooms] => 1
+    [address] => Jashore
+    [city] => Jashore
+    [state] => Jashore
+    [zip] => 7400
+    [rent-amount] => 1200
+    [security-deposit] => 
+    [lease-term] => 
+    [description] => this is for testing the feature.
+    [amenities] => Array
+        (
+            [0] => wifi
+            [1] => gym
+        )
+
+    [action] => publish
+)
+
+[22-Sep-2025 08:09:11 Europe/Berlin] FILES Data: Array
+(
+    [property-photos] => Array
+        (
+            [name] => Array
+                (
+                    [0] => 948761e99be5ab3b0328b165ce2a0eab.png_wh300.png
+                    [1] => 1456028_439753872800028_216362947_n.jpg
+                    [2] => 99011850645.png
+                    [3] => android-developer-facebook-cover.jpg
+                    [4] => colorful-floral-design-png-11552173127v9ylkvnvnk.png
+                )
+
+            [full_path] => Array
+                (
+                    [0] => 948761e99be5ab3b0328b165ce2a0eab.png_wh300.png
+                    [1] => 1456028_439753872800028_216362947_n.jpg
+                    [2] => 99011850645.png
+                    [3] => android-developer-facebook-cover.jpg
+                    [4] => colorful-floral-design-png-11552173127v9ylkvnvnk.png
+                )
+
+            [type] => Array
+                (
+                    [0] => image/png
+                    [1] => image/jpeg
+                    [2] => image/png
+                    [3] => image/jpeg
+                    [4] => image/png
+                )
+
+            [tmp_name] => Array
+                (
+                    [0] => C:\xampp\tmp\phpC4BF.tmp
+                    [1] => C:\xampp\tmp\phpC4C0.tmp
+                    [2] => C:\xampp\tmp\phpC4C1.tmp
+                    [3] => C:\xampp\tmp\phpC4C2.tmp
+                    [4] => C:\xampp\tmp\phpC4C3.tmp
+                )
+
+            [error] => Array
+                (
+                    [0] => 0
+                    [1] => 0
+                    [2] => 0
+                    [3] => 0
+                    [4] => 0
+                )
+
+            [size] => Array
+                (
+                    [0] => 36151
+                    [1] => 10798
+                    [2] => 301266
+                    [3] => 17618
+                    [4] => 220769
+                )
+
+        )
+
+)
+
+[22-Sep-2025 08:09:11 Europe/Berlin] File uploaded successfully: C:\xampp\htdocs\basa_khuji/uploads/1758521351_0.png
+[22-Sep-2025 08:09:11 Europe/Berlin] File uploaded successfully: C:\xampp\htdocs\basa_khuji/uploads/1758521351_1.jpg
+[22-Sep-2025 08:09:11 Europe/Berlin] File uploaded successfully: C:\xampp\htdocs\basa_khuji/uploads/1758521351_2.png
+[22-Sep-2025 08:09:11 Europe/Berlin] File uploaded successfully: C:\xampp\htdocs\basa_khuji/uploads/1758521351_3.jpg
+[22-Sep-2025 08:09:11 Europe/Berlin] File uploaded successfully: C:\xampp\htdocs\basa_khuji/uploads/1758521351_4.png
+[22-Sep-2025 08:09:11 Europe/Berlin] Attempting database connection...
+[22-Sep-2025 08:09:11 Europe/Berlin] ✅ Database connection successful
+[22-Sep-2025 08:09:11 Europe/Berlin] ✅ Property saved successfully: SMR 530 (ID: 7)
+[22-Sep-2025 08:18:57 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 08:18:57 Europe/Berlin] Method: POST
+[22-Sep-2025 08:18:57 Europe/Berlin] POST Data Received: Array
+(
+    [action] => login
+    [email] => tamimjustcse21@gmail.com
+    [password] => 12345678
+)
+
+[22-Sep-2025 08:18:57 Europe/Berlin] Attempting login for: tamimjustcse21@gmail.com
+[22-Sep-2025 08:18:57 Europe/Berlin] ✅ Login successful for: tamimjustcse21@gmail.com
+[22-Sep-2025 08:28:34 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 08:28:34 Europe/Berlin] Method: POST
+[22-Sep-2025 08:28:34 Europe/Berlin] POST Data Received: Array
+(
+    [action] => login
+    [email] => tamimjustcse21@gmail.com
+    [password] => 12345678
+)
+
+[22-Sep-2025 08:28:34 Europe/Berlin] Attempting login for: tamimjustcse21@gmail.com
+[22-Sep-2025 08:28:34 Europe/Berlin] ✅ Login successful for: tamimjustcse21@gmail.com
+[22-Sep-2025 08:29:58 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 08:29:58 Europe/Berlin] Method: POST
+[22-Sep-2025 08:29:58 Europe/Berlin] POST Data Received: Array
+(
+    [action] => login
+    [email] => tamimjustcse21@gmail.com
+    [password] => 12345678
+)
+
+[22-Sep-2025 08:29:58 Europe/Berlin] Attempting login for: tamimjustcse21@gmail.com
+[22-Sep-2025 08:29:59 Europe/Berlin] ✅ Login successful for: tamimjustcse21@gmail.com
+[22-Sep-2025 08:32:30 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 08:32:30 Europe/Berlin] Method: POST
+[22-Sep-2025 08:32:30 Europe/Berlin] POST Data Received: Array
+(
+    [action] => login
+    [email] => tamimjustcse21@gmail.com
+    [password] => 12345678
+)
+
+[22-Sep-2025 08:32:30 Europe/Berlin] Attempting login for: tamimjustcse21@gmail.com
+[22-Sep-2025 08:32:30 Europe/Berlin] ✅ Login successful for: tamimjustcse21@gmail.com
+[22-Sep-2025 08:37:36 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 08:37:36 Europe/Berlin] Method: POST
+[22-Sep-2025 08:37:36 Europe/Berlin] POST Data Received: Array
+(
+    [action] => login
+    [email] => tamimjustcse21@gmail.com
+    [password] => 12345678
+)
+
+[22-Sep-2025 08:37:36 Europe/Berlin] Attempting login for: tamimjustcse21@gmail.com
+[22-Sep-2025 08:37:36 Europe/Berlin] ✅ Login successful for: tamimjustcse21@gmail.com
+[22-Sep-2025 08:37:45 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 08:37:45 Europe/Berlin] Method: POST
+[22-Sep-2025 08:37:45 Europe/Berlin] POST Data Received: Array
+(
+    [action] => login
+    [email] => tamimjustcse21@gmail.com
+    [password] => 12345678
+)
+
+[22-Sep-2025 08:37:45 Europe/Berlin] Attempting login for: tamimjustcse21@gmail.com
+[22-Sep-2025 08:37:45 Europe/Berlin] ✅ Login successful for: tamimjustcse21@gmail.com
+[22-Sep-2025 08:42:11 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 08:42:11 Europe/Berlin] Method: POST
+[22-Sep-2025 08:42:11 Europe/Berlin] POST Data Received: Array
+(
+    [action] => register
+    [name] => Foysal
+    [email] => foyshalsk348@gmail.com
+    [phone] => 01743453650
+    [password] => 12345678
+    [confirm_password] => 12345678
+    [terms] => on
+)
+
+[22-Sep-2025 08:42:11 Europe/Berlin] Attempting database connection...
+[22-Sep-2025 08:42:11 Europe/Berlin] DB Config - Server: localhost, User: root, DB: basa_khuji, Password: EMPTY
+[22-Sep-2025 08:42:11 Europe/Berlin] ✅ Database connection successful
+[22-Sep-2025 08:42:11 Europe/Berlin] ✅ User registered successfully: foyshalsk348@gmail.com (ID: 6)
+[22-Sep-2025 08:42:41 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 08:42:41 Europe/Berlin] Method: POST
+[22-Sep-2025 08:42:41 Europe/Berlin] POST Data Received: Array
+(
+    [action] => login
+    [email] => foyshalsk348@gmail.com
+    [password] => 12345678
+)
+
+[22-Sep-2025 08:42:41 Europe/Berlin] Attempting login for: foyshalsk348@gmail.com
+[22-Sep-2025 08:42:41 Europe/Berlin] ✅ Login successful for: foyshalsk348@gmail.com
+[22-Sep-2025 08:47:39 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 08:47:39 Europe/Berlin] Method: POST
+[22-Sep-2025 08:47:39 Europe/Berlin] POST Data Received: Array
+(
+    [action] => login
+    [email] => tamimjustcse21@gmail.com
+    [password] => 12345678
+)
+
+[22-Sep-2025 08:47:39 Europe/Berlin] Attempting login for: tamimjustcse21@gmail.com
+[22-Sep-2025 08:47:39 Europe/Berlin] ✅ Login successful for: tamimjustcse21@gmail.com
+[22-Sep-2025 08:54:18 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 08:54:18 Europe/Berlin] Method: POST
+[22-Sep-2025 08:54:18 Europe/Berlin] POST Data Received: Array
+(
+    [action] => login
+    [email] => foyshalsk348@gmail.com
+    [password] => 12345678
+)
+
+[22-Sep-2025 08:54:18 Europe/Berlin] Attempting login for: foyshalsk348@gmail.com
+[22-Sep-2025 08:54:19 Europe/Berlin] ✅ Login successful for: foyshalsk348@gmail.com
+[22-Sep-2025 12:41:55 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 12:41:55 Europe/Berlin] Method: POST
+[22-Sep-2025 12:41:55 Europe/Berlin] POST Data Received: Array
+(
+    [action] => login
+    [email] => tamimjustcse21@gmail.com
+    [password] => 12345678
+)
+
+[22-Sep-2025 12:41:55 Europe/Berlin] Attempting login for: tamimjustcse21@gmail.com
+[22-Sep-2025 12:41:55 Europe/Berlin] ❌ Login Exception: Unknown column 'name' in 'field list'
+[22-Sep-2025 12:42:02 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 12:42:02 Europe/Berlin] Method: POST
+[22-Sep-2025 12:42:02 Europe/Berlin] POST Data Received: Array
+(
+    [action] => login
+    [email] => tamimjustcse21@gmail.com
+    [password] => 12345678
+)
+
+[22-Sep-2025 12:42:02 Europe/Berlin] Attempting login for: tamimjustcse21@gmail.com
+[22-Sep-2025 12:42:02 Europe/Berlin] ❌ Login Exception: Unknown column 'name' in 'field list'
+[22-Sep-2025 12:42:11 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 12:42:11 Europe/Berlin] Method: POST
+[22-Sep-2025 12:42:11 Europe/Berlin] POST Data Received: Array
+(
+    [action] => login
+    [email] => tamimjustcse21@gmail.com
+    [password] => 12345678
+)
+
+[22-Sep-2025 12:42:11 Europe/Berlin] Attempting login for: tamimjustcse21@gmail.com
+[22-Sep-2025 12:42:11 Europe/Berlin] ❌ Login Exception: Unknown column 'name' in 'field list'
+[22-Sep-2025 12:42:20 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 12:42:20 Europe/Berlin] Method: POST
+[22-Sep-2025 12:42:20 Europe/Berlin] POST Data Received: Array
+(
+    [action] => login
+    [email] => tamimjustcse21@gmail.com
+    [password] => 12345678
+)
+
+[22-Sep-2025 12:42:20 Europe/Berlin] Attempting login for: tamimjustcse21@gmail.com
+[22-Sep-2025 12:42:20 Europe/Berlin] ❌ Login Exception: Unknown column 'name' in 'field list'
+[22-Sep-2025 12:42:24 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 12:42:24 Europe/Berlin] Method: POST
+[22-Sep-2025 12:42:24 Europe/Berlin] POST Data Received: Array
+(
+    [action] => login
+    [email] => tamimjustcse21@gmail.com
+    [password] => 12345678
+    [remember] => on
+)
+
+[22-Sep-2025 12:42:24 Europe/Berlin] Attempting login for: tamimjustcse21@gmail.com
+[22-Sep-2025 12:42:24 Europe/Berlin] ❌ Login Exception: Unknown column 'name' in 'field list'
+[22-Sep-2025 12:42:27 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 12:42:27 Europe/Berlin] Method: POST
+[22-Sep-2025 12:42:27 Europe/Berlin] POST Data Received: Array
+(
+    [action] => login
+    [email] => tamimjustcse21@gmail.com
+    [password] => 12345678
+    [remember] => on
+)
+
+[22-Sep-2025 12:42:27 Europe/Berlin] Attempting login for: tamimjustcse21@gmail.com
+[22-Sep-2025 12:42:27 Europe/Berlin] ❌ Login Exception: Unknown column 'name' in 'field list'
+[22-Sep-2025 12:43:25 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 12:43:25 Europe/Berlin] Method: POST
+[22-Sep-2025 12:43:25 Europe/Berlin] POST Data Received: Array
+(
+    [action] => register
+    [name] => Talha
+    [email] => talha.rumc.20@gmail.com
+    [phone] => 01869814634
+    [password] => 12345678
+    [confirm_password] => 12345678
+    [terms] => on
+)
+
+[22-Sep-2025 12:43:25 Europe/Berlin] Attempting database connection...
+[22-Sep-2025 12:43:25 Europe/Berlin] DB Config - Server: localhost, User: root, DB: basa_khuji, Password: EMPTY
+[22-Sep-2025 12:43:25 Europe/Berlin] ✅ Database connection successful
+[22-Sep-2025 12:43:25 Europe/Berlin] ❌ Registration Exception: Unknown column 'name' in 'field list'
+[22-Sep-2025 12:43:25 Europe/Berlin] Stack trace: #0 C:\xampp\htdocs\basa_khuji\process_register.php(299): mysqli->prepare('INSERT INTO use...')
+#1 {main}
+[22-Sep-2025 12:53:59 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 12:53:59 Europe/Berlin] Method: POST
+[22-Sep-2025 12:53:59 Europe/Berlin] POST Data Received: Array
+(
+    [action] => login
+    [email] => tamimjustcse21@gmail.com
+    [password] => 12345678
+)
+
+[22-Sep-2025 12:53:59 Europe/Berlin] Attempting login for: tamimjustcse21@gmail.com
+[22-Sep-2025 12:53:59 Europe/Berlin] ❌ Login Exception: Unknown column 'name' in 'field list'
+[22-Sep-2025 15:27:47 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 15:27:47 Europe/Berlin] Method: POST
+[22-Sep-2025 15:27:47 Europe/Berlin] POST Data Received: Array
+(
+    [action] => login
+    [email] => tamimjustcse21@gmail.com
+    [password] => 123456778
+)
+
+[22-Sep-2025 15:27:47 Europe/Berlin] Attempting login for: tamimjustcse21@gmail.com
+[22-Sep-2025 15:27:55 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 15:27:55 Europe/Berlin] Method: POST
+[22-Sep-2025 15:27:55 Europe/Berlin] POST Data Received: Array
+(
+    [action] => login
+    [email] => tamimjustcse21@gmail.com
+    [password] => 12345678
+)
+
+[22-Sep-2025 15:27:55 Europe/Berlin] Attempting login for: tamimjustcse21@gmail.com
+[22-Sep-2025 15:27:55 Europe/Berlin] ✅ Login successful for: tamimjustcse21@gmail.com (Display name: Tamim)
+[22-Sep-2025 15:42:40 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 15:42:40 Europe/Berlin] Method: POST
+[22-Sep-2025 15:42:40 Europe/Berlin] POST Data Received: Array
+(
+    [action] => register
+    [first_name] => Talha
+    [last_name] => Jobayer
+    [email] => talha.rumc.20@gmail.com
+    [phone] => 01869814634
+    [password] => 12345678
+    [confirm_password] => 12345678
+    [terms] => on
+)
+
+[22-Sep-2025 15:42:40 Europe/Berlin] Attempting database connection...
+[22-Sep-2025 15:42:40 Europe/Berlin] DB Config - Server: localhost, User: root, DB: basa_khuji, Password: EMPTY
+[22-Sep-2025 15:42:40 Europe/Berlin] ✅ Database connection successful
+[22-Sep-2025 15:42:40 Europe/Berlin] ✅ User registered successfully: talha.rumc.20@gmail.com (ID: 7, Name: Talha Jobayer)
+[22-Sep-2025 15:43:04 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 15:43:04 Europe/Berlin] Method: POST
+[22-Sep-2025 15:43:04 Europe/Berlin] POST Data Received: Array
+(
+    [action] => login
+    [email] => talha.rumc.20@gmail.com
+    [password] => 12345678
+)
+
+[22-Sep-2025 15:43:04 Europe/Berlin] Attempting login for: talha.rumc.20@gmail.com
+[22-Sep-2025 15:43:04 Europe/Berlin] ✅ Login successful for: talha.rumc.20@gmail.com (Display name: Talha Jobayer)

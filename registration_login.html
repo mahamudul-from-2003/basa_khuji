@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Basa Khuji - Login & Register</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f5f7f9;
+        color: #333;
+        line-height: 1.6;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        flex: 1;
+      }
+
+      header {
+        background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+        color: white;
+        padding: 15px 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .header-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 20px;
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+      }
+
+      .logo i {
+        margin-right: 10px;
+        color: #ff9900;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+      }
+
+      nav ul li {
+        margin-left: 20px;
+      }
+
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      nav ul li a:hover {
+        color: #ff9900;
+      }
+
+      .auth-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 40px 0;
+      }
+
+      .auth-box {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        width: 400px;
+        overflow: hidden;
+      }
+
+      .auth-header {
+        background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+        color: white;
+        padding: 25px;
+        text-align: center;
+      }
+
+      .auth-header h2 {
+        font-size: 24px;
+        margin-bottom: 10px;
+      }
+
+      .auth-header p {
+        opacity: 0.8;
+      }
+
+      .auth-tabs {
+        display: flex;
+        border-bottom: 1px solid #eee;
+      }
+
+      .auth-tab {
+        flex: 1;
+        text-align: center;
+        padding: 15px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: 500;
+      }
+
+      .auth-tab.active {
+        color: #4a6491;
+        border-bottom: 3px solid #4a6491;
+      }
+
+      .auth-form {
+        padding: 25px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #444;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 16px;
+        transition: border 0.3s;
+      }
+
+      .form-control:focus {
+        border-color: #4a6491;
+        outline: none;
+      }
+
+      .input-icon {
+        position: relative;
+      }
+
+      .input-icon i {
+        position: absolute;
+        left: 15px;
+        top: 14px;
+        color: #777;
+      }
+
+      .input-icon .form-control {
+        padding-left: 45px;
+      }
+
+      .btn {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        background-color: #4a6491;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 500;
+        font-size: 16px;
+        transition: background 0.3s;
+        margin-top: 10px;
+      }
+
+      .btn:hover:not(:disabled) {
+        background-color: #2c3e50;
+      }
+
+      .btn:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+      }
+
+      .social-login {
+        margin: 25px 0;
+        text-align: center;
+      }
+
+      .social-login p {
+        margin-bottom: 15px;
+        color: #666;
+        position: relative;
+      }
+
+      .social-login p::before,
+      .social-login p::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 40%;
+        height: 1px;
+        background: #ddd;
+      }
+
+      .social-login p::before {
+        left: 0;
+      }
+
+      .social-login p::after {
+        right: 0;
+      }
+
+      .social-buttons {
+        display: flex;
+        gap: 10px;
+      }
+
+      .social-btn {
+        flex: 1;
+        padding: 12px;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.3s;
+      }
+
+      .social-btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .fb-btn {
+        background: #3b5998;
+        color: white;
+      }
+
+      .google-btn {
+        background: #fff;
+        color: #444;
+        border: 1px solid #ddd;
+      }
+
+      .auth-footer {
+        text-align: center;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+        color: #666;
+      }
+
+      .auth-footer a {
+        color: #4a6491;
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .auth-footer a:hover {
+        text-decoration: underline;
+      }
+
+      .form-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 15px;
+      }
+
+      .remember-me {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .forgot-password {
+        color: #4a6491;
+        text-decoration: none;
+        font-size: 14px;
+      }
+
+      .forgot-password:hover {
+        text-decoration: underline;
+      }
+
+      footer {
+        text-align: center;
+        padding: 30px 0;
+        margin-top: 50px;
+        color: #666;
+        border-top: 1px solid #eee;
+        background: #f9f9f9;
+      }
+
+      .error-message {
+        color: #d9534f;
+        background-color: #f8d7da;
+        border: 1px solid #f5c6cb;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 15px;
+        font-size: 14px;
+      }
+
+      .success-message {
+        color: #28a745;
+        background-color: #d4edda;
+        border: 1px solid #c3e6cb;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 15px;
+      }
+
+      .loading-message {
+        color: #4a6491;
+        background-color: #e7f3ff;
+        border: 1px solid #bee5eb;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 15px;
+      }
+
+      .form-hidden {
+        display: none;
+      }
+
+      /* Responsive styles */
+      @media (max-width: 576px) {
+        .auth-box {
+          width: 100%;
+          margin: 0 15px;
+        }
+
+        .social-buttons {
+          flex-direction: column;
+        }
+
+        .form-footer {
+          flex-direction: column;
+          gap: 15px;
+          align-items: flex-start;
+        }
+      }
+
+      .debug-info {
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 5px;
+        padding: 15px;
+        margin-top: 20px;
+        font-size: 14px;
+        display: none;
+      }
+
+      .debug-toggle {
+        color: #4a6491;
+        cursor: pointer;
+        font-size: 14px;
+        margin-top: 10px;
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-content">
+        <div class="logo">
+          <i class="fas fa-home"></i>
+          Basa Khuji
+        </div>
+        <nav>
+          <ul>
+            <li><a href="homepage.html">Home</a></li>
+            <li><a href="add_property.html">Properties</a></li>
+            <li><a href="#">Agents</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">About</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="auth-container">
+        <div class="auth-box">
+          <div class="auth-header">
+            <h2>Welcome to Basa Khuji</h2>
+            <p>Find your perfect property with us</p>
+          </div>
+
+          <div class="auth-tabs">
+            <div class="auth-tab active" id="login-tab">Login</div>
+            <div class="auth-tab" id="register-tab">Register</div>
+          </div>
+
+          <div class="auth-form">
+            <div id="message-container"></div>
+
+            <!-- Login Form -->
+            <form id="login-form" method="POST" action="process_register.php">
+              <input type="hidden" name="action" value="login" />
+              <div class="form-group">
+                <label for="login-email">Email Address</label>
+                <div class="input-icon">
+                  <i class="fas fa-envelope"></i>
+                  <input
+                    type="email"
+                    id="login-email"
+                    name="email"
+                    class="form-control"
+                    placeholder="Enter your email"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="login-password">Password</label>
+                <div class="input-icon">
+                  <i class="fas fa-lock"></i>
+                  <input
+                    type="password"
+                    id="login-password"
+                    name="password"
+                    class="form-control"
+                    placeholder="Enter your password"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-footer">
+                <div class="remember-me">
+                  <input type="checkbox" id="remember" name="remember" />
+                  <label for="remember">Remember me</label>
+                </div>
+                <a href="#" class="forgot-password">Forgot Password?</a>
+              </div>
+
+              <button type="submit" class="btn">Login</button>
+
+              <div class="social-login">
+                <p>Or login with</p>
+                <div class="social-buttons">
+                  <button type="button" class="social-btn fb-btn">
+                    <i class="fab fa-facebook-f"></i> Facebook
+                  </button>
+                  <button type="button" class="social-btn google-btn">
+                    <i class="fab fa-google"></i> Google
+                  </button>
+                </div>
+              </div>
+
+              <div class="auth-footer">
+                Don't have an account?
+                <a href="#" id="goto-register">Register now</a>
+              </div>
+            </form>
+
+            <!-- Registration Form -->
+            <form
+              id="register-form"
+              method="POST"
+              action="process_register.php"
+              class="form-hidden"
+            >
+              <input type="hidden" name="action" value="register" />
+
+              <div class="form-group">
+                <label for="register-first-name">First Name</label>
+                <div class="input-icon">
+                  <i class="fas fa-user"></i>
+                  <input
+                    type="text"
+                    id="register-first-name"
+                    name="first_name"
+                    class="form-control"
+                    placeholder="Enter your first name"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="register-last-name">Last Name</label>
+                <div class="input-icon">
+                  <i class="fas fa-user"></i>
+                  <input
+                    type="text"
+                    id="register-last-name"
+                    name="last_name"
+                    class="form-control"
+                    placeholder="Enter your last name"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="register-email">Email Address</label>
+                <div class="input-icon">
+                  <i class="fas fa-envelope"></i>
+                  <input
+                    type="email"
+                    id="register-email"
+                    name="email"
+                    class="form-control"
+                    placeholder="Enter your email"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="register-phone">Phone Number</label>
+                <div class="input-icon">
+                  <i class="fas fa-phone"></i>
+                  <input
+                    type="tel"
+                    id="register-phone"
+                    name="phone"
+                    class="form-control"
+                    placeholder="Enter your phone number"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="register-password">Password</label>
+                <div class="input-icon">
+                  <i class="fas fa-lock"></i>
+                  <input
+                    type="password"
+                    id="register-password"
+                    name="password"
+                    class="form-control"
+                    placeholder="Create a password"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="register-confirm">Confirm Password</label>
+                <div class="input-icon">
+                  <i class="fas fa-lock"></i>
+                  <input
+                    type="password"
+                    id="register-confirm"
+                    name="confirm_password"
+                    class="form-control"
+                    placeholder="Confirm your password"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="remember-me">
+                  <input type="checkbox" id="terms" name="terms" required />
+                  <label for="terms">
+                    I agree to the
+                    <a href="#" style="color: #4a6491">Terms & Conditions</a>
+                  </label>
+                </div>
+              </div>
+
+              <button type="submit" class="btn">Create Account</button>
+
+              <div class="social-login">
+                <p>Or register with</p>
+                <div class="social-buttons">
+                  <button type="button" class="social-btn fb-btn">
+                    <i class="fab fa-facebook-f"></i> Facebook
+                  </button>
+                  <button type="button" class="social-btn google-btn">
+                    <i class="fab fa-google"></i> Google
+                  </button>
+                </div>
+              </div>
+
+              <div class="auth-footer">
+                Already have an account?
+                <a href="#" id="goto-login">Login now</a>
+              </div>
+            </form>
+
+            <div class="debug-info" id="debug-info">
+              <h4>Debug Information:</h4>
+              <div id="debug-content"></div>
+            </div>
+            <span class="debug-toggle" id="debug-toggle">Show Debug Info</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2023 Basa Khuji. All rights reserved.</p>
+    </footer>
+
+    <script>
+      // Universal configuration for IP address and localhost
+      const CONFIG = {
+        baseUrl: window.location.origin,
+        projectPath: "/basa_khuji",
+        apiEndpoint: "process_register.php", // Use relative path
+        isIP: window.location.hostname === "192.168.0.105",
+        isLocalhost:
+          window.location.hostname === "localhost" ||
+          window.location.hostname === "127.0.0.1",
+      };
+
+      console.log("=== BASA KHUJI CONFIG ===");
+      console.log("Base URL:", CONFIG.baseUrl);
+      console.log("API Endpoint:", CONFIG.apiEndpoint);
+      console.log(
+        "Environment:",
+        CONFIG.isIP
+          ? "IP Address"
+          : CONFIG.isLocalhost
+          ? "Localhost"
+          : "Unknown"
+      );
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const loginForm = document.getElementById("login-form");
+        const registerForm = document.getElementById("register-form");
+        const messageContainer = document.getElementById("message-container");
+        const loginTab = document.getElementById("login-tab");
+        const registerTab = document.getElementById("register-tab");
+        const gotoRegister = document.getElementById("goto-register");
+        const gotoLogin = document.getElementById("goto-login");
+        const debugInfo = document.getElementById("debug-info");
+        const debugContent = document.getElementById("debug-content");
+        const debugToggle = document.getElementById("debug-toggle");
+
+        // Toggle debug info
+        if (debugToggle) {
+          debugToggle.addEventListener("click", function () {
+            debugInfo.style.display =
+              debugInfo.style.display === "none" ? "block" : "none";
+            debugToggle.textContent =
+              debugInfo.style.display === "none"
+                ? "Show Debug Info"
+                : "Hide Debug Info";
+          });
+        }
+
+        // Function to show messages
+        function showMessage(message, type = "info") {
+          // Clear previous messages
+          messageContainer.innerHTML = "";
+
+          const messageDiv = document.createElement("div");
+          messageDiv.className =
+            type === "success"
+              ? "success-message"
+              : type === "error"
+              ? "error-message"
+              : type === "loading"
+              ? "loading-message"
+              : "error-message";
+          messageDiv.innerHTML = message;
+
+          messageContainer.appendChild(messageDiv);
+
+          // Auto hide success/error messages after 5 seconds
+          if (type !== "loading") {
+            setTimeout(() => {
+              messageContainer.innerHTML = "";
+            }, 5000);
+          }
+        }
+
+        // Function to update debug info
+        function updateDebugInfo(data) {
+          if (debugContent) {
+            debugContent.innerHTML = `<pre>${JSON.stringify(
+              data,
+              null,
+              2
+            )}</pre>`;
+          }
+        }
+
+        // Function to switch between forms
+        function showLoginForm() {
+          if (loginForm) loginForm.classList.remove("form-hidden");
+          if (registerForm) registerForm.classList.add("form-hidden");
+          if (loginTab) loginTab.classList.add("active");
+          if (registerTab) registerTab.classList.remove("active");
+          // Clear messages when switching
+          messageContainer.innerHTML = "";
+        }
+
+        function showRegisterForm() {
+          if (loginForm) loginForm.classList.add("form-hidden");
+          if (registerForm) registerForm.classList.remove("form-hidden");
+          if (loginTab) loginTab.classList.remove("active");
+          if (registerTab) registerTab.classList.add("active");
+          // Clear messages when switching
+          messageContainer.innerHTML = "";
+        }
+
+        // Set up event listeners for tab switching
+        if (loginTab) loginTab.addEventListener("click", showLoginForm);
+        if (registerTab)
+          registerTab.addEventListener("click", showRegisterForm);
+        if (gotoRegister) {
+          gotoRegister.addEventListener("click", function (e) {
+            e.preventDefault();
+            showRegisterForm();
+          });
+        }
+        if (gotoLogin) {
+          gotoLogin.addEventListener("click", function (e) {
+            e.preventDefault();
+            showLoginForm();
+          });
+        }
+
+        // ✅ FIXED: Handle login form submission
+        if (loginForm) {
+          loginForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            // Show loading state
+            const submitBtn = loginForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn ? submitBtn.textContent : "Login";
+            if (submitBtn) {
+              submitBtn.textContent = "Logging in...";
+              submitBtn.disabled = true;
+            }
+            showMessage("Logging in...", "loading");
+
+            // ✅ FIXED: Get email using multiple methods for reliability
+            const formData = new FormData(loginForm);
+            let userEmail = formData.get("email"); // Method 1: From FormData
+
+            // Method 2: Direct element access (fallback)
+            const emailInput = document.getElementById("login-email");
+            const emailFromInput = emailInput ? emailInput.value.trim() : null;
+
+            // Use the most reliable value
+            userEmail = userEmail || emailFromInput;
+
+            // Method 3: Double-check with FormData again if still empty
+            if (!userEmail) {
+              userEmail = formData.get("email");
+            }
+
+            console.log("=== LOGIN FORM DEBUG ===");
+            console.log("Email from FormData:", formData.get("email"));
+            console.log("Email from input element:", emailFromInput);
+            console.log("Final email to use:", userEmail);
+            console.log("Email input element found:", !!emailInput);
+
+            // Validate email
+            if (!userEmail || !userEmail.includes("@")) {
+              console.error("❌ INVALID EMAIL DETECTED:", userEmail);
+              showMessage("Please enter a valid email address", "error");
+              if (submitBtn) {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+              }
+              return;
+            }
+
+            // Send data to server using Fetch API
+            fetch(CONFIG.apiEndpoint, {
+              method: "POST",
+              body: formData,
+            })
+              .then((response) => {
+                console.log("Response Status:", response.status);
+                if (!response.ok) {
+                  throw new Error(
+                    `HTTP ${response.status}: ${response.statusText}`
+                  );
+                }
+                return response.json();
+              })
+              .then((data) => {
+                console.log("Server Response:", data);
+                updateDebugInfo(data);
+
+                if (data.success) {
+                  showMessage(data.message, "success");
+                  loginForm.reset();
+
+                  // ✅ FIXED: Store the VALIDATED email in localStorage
+                  console.log(
+                    "✅ Storing VALID email in localStorage:",
+                    userEmail
+                  );
+                  localStorage.setItem("userEmail", userEmail);
+
+                  // ✅ FIXED: Verify it's stored correctly
+                  const storedEmail = localStorage.getItem("userEmail");
+                  console.log("🔍 VERIFICATION - Stored email:", storedEmail);
+                  console.log(
+                    "🔍 VERIFICATION - Is it an email?",
+                    storedEmail && storedEmail.includes("@")
+                  );
+                  console.log(
+                    "🔍 VERIFICATION - LocalStorage keys:",
+                    Object.keys(localStorage)
+                  );
+
+                  // Store additional user data if available
+                  if (data.user) {
+                    localStorage.setItem("userData", JSON.stringify(data.user));
+                    console.log("✅ Stored user data:", data.user);
+                  }
+
+                  // Redirect after 2 seconds
+                  setTimeout(() => {
+                    window.location.href = "homepage.html";
+                  }, 2000);
+                } else {
+                  // Handle validation errors
+                  if (data.errors && Object.keys(data.errors).length > 0) {
+                    let errorMessage = "Please fix the following errors:<br>";
+                    for (const [field, error] of Object.entries(data.errors)) {
+                      errorMessage += `• ${error}<br>`;
+                    }
+                    showMessage(errorMessage, "error");
+                  } else {
+                    showMessage(
+                      data.message || "Login failed. Please try again.",
+                      "error"
+                    );
+                  }
+                }
+              })
+              .catch((error) => {
+                console.error("Login Error:", error);
+
+                let errorMessage = "Login failed. ";
+                if (error.message.includes("404")) {
+                  errorMessage +=
+                    "Server file not found. Check if process_register.php exists.";
+                } else if (error.message.includes("Failed to fetch")) {
+                  errorMessage +=
+                    "Connection failed. Make sure XAMPP is running.";
+                } else {
+                  errorMessage += error.message;
+                }
+
+                showMessage(errorMessage, "error");
+              })
+              .finally(() => {
+                // Reset button state
+                if (submitBtn) {
+                  submitBtn.textContent = originalText;
+                  submitBtn.disabled = false;
+                }
+              });
+          });
+        }
+
+        // ✅ FIXED: Handle registration form submission - Now expects first_name and last_name
+        // ✅ FIXED: Handle registration form submission with separate first_name and last_name
+        if (registerForm) {
+          registerForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            // Clear previous messages
+            messageContainer.innerHTML = "";
+
+            const formData = new FormData(registerForm);
+
+            // ✅ FIXED: Get form fields using correct IDs and names
+            const firstNameInput = document.getElementById(
+              "register-first-name"
+            );
+            const lastNameInput = document.getElementById("register-last-name");
+            const emailInput = document.getElementById("register-email");
+            const phoneInput = document.getElementById("register-phone");
+            const passwordInput = document.getElementById("register-password");
+            const confirmPasswordInput =
+              document.getElementById("register-confirm");
+            const termsCheckbox = document.getElementById("terms");
+
+            // Get values from inputs
+            const firstName = firstNameInput ? firstNameInput.value.trim() : "";
+            const lastName = lastNameInput ? lastNameInput.value.trim() : "";
+            const email = emailInput ? emailInput.value.trim() : "";
+            const phone = phoneInput ? phoneInput.value.trim() : "";
+            const password = passwordInput ? passwordInput.value : "";
+            const confirmPassword = confirmPasswordInput
+              ? confirmPasswordInput.value
+              : "";
+            const terms = termsCheckbox ? termsCheckbox.checked : false;
+
+            // Debug logging
+            console.log("=== REGISTRATION FORM VALUES ===");
+            console.log("First Name:", firstName);
+            console.log("Last Name:", lastName);
+            console.log("Email:", email);
+            console.log("Phone:", phone);
+            console.log("Password length:", password.length);
+            console.log("Terms checked:", terms);
+
+            // Basic client-side validation
+            const errors = [];
+
+            if (!firstName) {
+              errors.push("First name is required");
+            }
+
+            if (!lastName) {
+              errors.push("Last name is required");
+            }
+
+            if (!email || !email.includes("@")) {
+              errors.push("Please enter a valid email address");
+            }
+
+            if (!phone) {
+              errors.push("Phone number is required");
+            }
+
+            if (password.length < 6) {
+              errors.push("Password must be at least 6 characters long");
+            }
+
+            if (password !== confirmPassword) {
+              errors.push("Passwords do not match");
+            }
+
+            if (!terms) {
+              errors.push("You must agree to the terms and conditions");
+            }
+
+            // Show validation errors if any
+            if (errors.length > 0) {
+              showMessage(errors.join("<br>"), "error");
+              return;
+            }
+
+            // Show loading state
+            const submitBtn = registerForm.querySelector(
+              'button[type="submit"]'
+            );
+            const originalText = submitBtn
+              ? submitBtn.textContent
+              : "Create Account";
+            if (submitBtn) {
+              submitBtn.textContent = "Creating Account...";
+              submitBtn.disabled = true;
+            }
+            showMessage("Creating your account...", "loading");
+
+            // ✅ FIXED: Properly populate FormData with all required fields
+            formData.set("first_name", firstName);
+            formData.set("last_name", lastName);
+            formData.set("email", email);
+            formData.set("phone", phone);
+            formData.set("password", password);
+            formData.set("confirm_password", confirmPassword);
+            formData.set("terms", terms ? "on" : "");
+
+            // Debug FormData contents
+            console.log("=== FORM DATA TO SEND ===");
+            for (let [key, value] of formData.entries()) {
+              console.log(`${key}: ${value}`);
+            }
+
+            // Send data to server using Fetch API
+            fetch(CONFIG.apiEndpoint, {
+              method: "POST",
+              body: formData,
+              cache: "no-cache",
+            })
+              .then((response) => {
+                console.log("Response Status:", response.status);
+                console.log("Response OK:", response.ok);
+
+                if (!response.ok) {
+                  throw new Error(
+                    `HTTP ${response.status}: ${response.statusText}`
+                  );
+                }
+
+                return response.json();
+              })
+              .then((data) => {
+                console.log("Server Response:", data);
+                updateDebugInfo(data);
+
+                if (data.success) {
+                  showMessage(data.message, "success");
+                  registerForm.reset();
+
+                  // Store user info in localStorage for future use
+                  localStorage.setItem("userEmail", email);
+                  localStorage.setItem(
+                    "userData",
+                    JSON.stringify({
+                      firstName: firstName,
+                      lastName: lastName,
+                      email: email,
+                      phone: phone,
+                    })
+                  );
+
+                  // Switch to login form after 2 seconds
+                  setTimeout(() => {
+                    showLoginForm();
+                  }, 2000);
+                } else {
+                  // Handle validation errors
+                  if (data.errors && Object.keys(data.errors).length > 0) {
+                    let errorMessage = "Please fix the following errors:<br>";
+                    for (const [field, error] of Object.entries(data.errors)) {
+                      errorMessage += `• ${error}<br>`;
+                    }
+                    showMessage(errorMessage, "error");
+                  } else {
+                    showMessage(
+                      data.message || "Registration failed. Please try again.",
+                      "error"
+                    );
+                  }
+                }
+              })
+              .catch((error) => {
+                console.error("Registration Error:", error);
+
+                let errorMessage = "Registration failed. ";
+                if (error.message.includes("404")) {
+                  errorMessage +=
+                    "Server file not found. Check if process_register.php exists.";
+                } else if (error.message.includes("Failed to fetch")) {
+                  errorMessage +=
+                    "Connection failed. Make sure XAMPP is running.";
+                } else {
+                  errorMessage += error.message;
+                }
+
+                showMessage(errorMessage, "error");
+              })
+              .finally(() => {
+                // Reset button state
+                if (submitBtn) {
+                  submitBtn.textContent = originalText;
+                  submitBtn.disabled = false;
+                }
+                console.log("=== REQUEST COMPLETE ===");
+              });
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
