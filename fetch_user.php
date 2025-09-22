@@ -19,23 +19,18 @@ try {
     $email = '';
     
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        // Check if it's JSON
         $contentType = isset($_SERVER["CONTENT_TYPE"]) ? trim($_SERVER["CONTENT_TYPE"]) : '';
         
         if (strpos($contentType, 'application/json') !== false) {
-            // Get JSON input
             $input = json_decode(file_get_contents('php://input'), true);
             $email = trim($input['email'] ?? '');
         } else {
-            // Get form data
             $email = trim($_POST['email'] ?? '');
         }
     } elseif ($_SERVER['REQUEST_METHOD'] === 'GET') {
-        // Get from query parameter
         $email = trim($_GET['email'] ?? '');
     }
     
-    // Log the request for debugging
     error_log("fetch_user.php - Email requested: " . $email);
     
     if (empty($email)) {
@@ -46,9 +41,10 @@ try {
         exit;
     }
     
-    // ✅ FIXED: Query the correct table structure with first_name and last_name
+    // FIXED: Added id to SELECT
     $stmt = $pdo->prepare("
         SELECT 
+            id,
             first_name, 
             last_name, 
             email, 
@@ -64,22 +60,20 @@ try {
     $stmt->execute([$email]);
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
     
-    // Log the query result for debugging
     error_log("fetch_user.php - User found: " . ($user ? 'YES' : 'NO') . " for email: " . $email);
     if ($user) {
         error_log("fetch_user.php - User data: " . print_r($user, true));
     }
     
     if ($user) {
-        // ✅ FIXED: Use the actual first_name and last_name from database
         $firstName = $user['first_name'] ?? '';
         $lastName = $user['last_name'] ?? '';
         
-        // Sanitize and prepare response data
         $response = [
             'success' => true,
             'message' => 'User data fetched successfully',
             'user' => [
+                'id' => (int)$user['id'] ?? 0,  // Added id
                 'firstName' => htmlspecialchars($firstName),
                 'lastName' => htmlspecialchars($lastName),
                 'email' => htmlspecialchars($user['email'] ?? ''),

@@ -369,3 +369,111 @@
 
 [22-Sep-2025 15:43:04 Europe/Berlin] Attempting login for: talha.rumc.20@gmail.com
 [22-Sep-2025 15:43:04 Europe/Berlin] ✅ Login successful for: talha.rumc.20@gmail.com (Display name: Talha Jobayer)
+[22-Sep-2025 16:13:40 Europe/Berlin] === PROCESS REQUEST ===
+[22-Sep-2025 16:13:40 Europe/Berlin] Method: POST
+[22-Sep-2025 16:13:40 Europe/Berlin] POST Data Received: Array
+(
+    [action] => login
+    [email] => foyshalsk348@gmail.com
+    [password] => 12345678
+)
+
+[22-Sep-2025 16:13:40 Europe/Berlin] Attempting login for: foyshalsk348@gmail.com
+[22-Sep-2025 16:13:40 Europe/Berlin] ✅ Login successful for: foyshalsk348@gmail.com (Display name: Foysal)
+[22-Sep-2025 16:50:07 Europe/Berlin] === PROPERTY SAVE REQUEST ===
+[22-Sep-2025 16:50:07 Europe/Berlin] Method: POST
+[22-Sep-2025 16:50:07 Europe/Berlin] POST Data: Array
+(
+    [user_id] => 1
+    [property-title] => Shuvo Chatrabas
+    [property-type] => apartment
+    [bedrooms] => 1
+    [bathrooms] => 2
+    [address] => Dhormotola Moar, Jashore Sadar, Jashore
+    [city] => Jashore
+    [state] => Jashore
+    [zip] => 7400
+    [rent-amount] => 1250
+    [security-deposit] => 300
+    [lease-term] => 
+    [description] => This a mess 30s distances from the Dhormotola moar
+    [amenities] => Array
+        (
+            [0] => wifi
+            [1] => parking
+            [2] => laundry
+        )
+
+    [action] => publish
+)
+
+[22-Sep-2025 16:50:07 Europe/Berlin] FILES Data: Array
+(
+    [property-photos] => Array
+        (
+            [name] => Array
+                (
+                    [0] => 948761e99be5ab3b0328b165ce2a0eab.png_wh300.png
+                    [1] => 1456028_439753872800028_216362947_n.jpg
+                    [2] => 99011850645.png
+                    [3] => android-developer-facebook-cover.jpg
+                    [4] => colorful-floral-design-png-11552173127v9ylkvnvnk.png
+                )
+
+            [full_path] => Array
+                (
+                    [0] => 948761e99be5ab3b0328b165ce2a0eab.png_wh300.png
+                    [1] => 1456028_439753872800028_216362947_n.jpg
+                    [2] => 99011850645.png
+                    [3] => android-developer-facebook-cover.jpg
+                    [4] => colorful-floral-design-png-11552173127v9ylkvnvnk.png
+                )
+
+            [type] => Array
+                (
+                    [0] => image/png
+                    [1] => image/jpeg
+                    [2] => image/png
+                    [3] => image/jpeg
+                    [4] => image/png
+                )
+
+            [tmp_name] => Array
+                (
+                    [0] => C:\xampp\tmp\phpB1C0.tmp
+                    [1] => C:\xampp\tmp\phpB1C1.tmp
+                    [2] => C:\xampp\tmp\phpB1D1.tmp
+                    [3] => C:\xampp\tmp\phpB1E2.tmp
+                    [4] => C:\xampp\tmp\phpB1E3.tmp
+                )
+
+            [error] => Array
+                (
+                    [0] => 0
+                    [1] => 0
+                    [2] => 0
+                    [3] => 0
+                    [4] => 0
+                )
+
+            [size] => Array
+                (
+                    [0] => 36151
+                    [1] => 10798
+                    [2] => 301266
+                    [3] => 17618
+                    [4] => 220769
+                )
+
+        )
+
+)
+
+[22-Sep-2025 16:50:07 Europe/Berlin] File uploaded successfully: C:\xampp\htdocs\basa_khuji/uploads/1758552607_0.png
+[22-Sep-2025 16:50:07 Europe/Berlin] File uploaded successfully: C:\xampp\htdocs\basa_khuji/uploads/1758552607_1.jpg
+[22-Sep-2025 16:50:07 Europe/Berlin] File uploaded successfully: C:\xampp\htdocs\basa_khuji/uploads/1758552607_2.png
+[22-Sep-2025 16:50:07 Europe/Berlin] File uploaded successfully: C:\xampp\htdocs\basa_khuji/uploads/1758552607_3.jpg
+[22-Sep-2025 16:50:07 Europe/Berlin] File uploaded successfully: C:\xampp\htdocs\basa_khuji/uploads/1758552607_4.png
+[22-Sep-2025 16:50:07 Europe/Berlin] Attempting database connection...
+[22-Sep-2025 16:50:07 Europe/Berlin] ✅ Database connection successful
+[22-Sep-2025 16:50:07 Europe/Berlin] ✅ Property saved successfully: Shuvo Chatrabas (ID: 8)
