@@ -488,3 +488,157 @@
 
 [23-Sep-2025 02:08:03 Europe/Berlin] Attempting login for: tamimjustcse21@gmail.com
 [23-Sep-2025 02:08:03 Europe/Berlin] ✅ Login successful for: tamimjustcse21@gmail.com (Display name: Tamim)
+[23-Sep-2025 04:10:59 Europe/Berlin] === PROPERTY SAVE REQUEST ===
+[23-Sep-2025 04:10:59 Europe/Berlin] Method: POST
+[23-Sep-2025 04:10:59 Europe/Berlin] ✅ User email from POST (localStorage): tamimjustcse21@gmail.com
+[23-Sep-2025 04:10:59 Europe/Berlin] POST Data: Array
+(
+    [user_email] => tamimjustcse21@gmail.com
+    [property-title] => Shopnil Chatrabash
+    [property-type] => apartment
+    [bedrooms] => 2
+    [bathrooms] => 2
+    [address] => Jashore
+    [city] => Jashore
+    [state] => Jashore
+    [zip] => 7400
+    [rent-amount] => 1200
+    [security-deposit] => 300
+    [lease-term] => 
+    [description] => this is also for testing
+    [amenities] => Array
+        (
+            [0] => wifi
+        )
+
+    [action] => publish
+)
+
+[23-Sep-2025 04:10:59 Europe/Berlin] FILES Data: Array
+(
+    [property-photos] => Array
+        (
+            [name] => Array
+                (
+                    [0] => 948761e99be5ab3b0328b165ce2a0eab.png_wh300.png
+                    [1] => 1456028_439753872800028_216362947_n.jpg
+                    [2] => 99011850645.png
+                    [3] => android-developer-facebook-cover.jpg
+                    [4] => colorful-floral-design-png-11552173127v9ylkvnvnk.png
+                )
+
+            [full_path] => Array
+                (
+                    [0] => 948761e99be5ab3b0328b165ce2a0eab.png_wh300.png
+                    [1] => 1456028_439753872800028_216362947_n.jpg
+                    [2] => 99011850645.png
+                    [3] => android-developer-facebook-cover.jpg
+                    [4] => colorful-floral-design-png-11552173127v9ylkvnvnk.png
+                )
+
+            [type] => Array
+                (
+                    [0] => image/png
+                    [1] => image/jpeg
+                    [2] => image/png
+                    [3] => image/jpeg
+                    [4] => image/png
+                )
+
+            [tmp_name] => Array
+                (
+                    [0] => C:\xampp\tmp\php1841.tmp
+                    [1] => C:\xampp\tmp\php1842.tmp
+                    [2] => C:\xampp\tmp\php1852.tmp
+                    [3] => C:\xampp\tmp\php1853.tmp
+                    [4] => C:\xampp\tmp\php1864.tmp
+                )
+
+            [error] => Array
+                (
+                    [0] => 0
+                    [1] => 0
+                    [2] => 0
+                    [3] => 0
+                    [4] => 0
+                )
+
+            [size] => Array
+                (
+                    [0] => 36151
+                    [1] => 10798
+                    [2] => 301266
+                    [3] => 17618
+                    [4] => 220769
+                )
+
+        )
+
+)
+
+[23-Sep-2025 04:10:59 Europe/Berlin] ✅ File uploaded successfully: 1758593459_0.png (36151 bytes)
+[23-Sep-2025 04:10:59 Europe/Berlin] ✅ File uploaded successfully: 1758593459_1.jpg (10798 bytes)
+[23-Sep-2025 04:10:59 Europe/Berlin] ✅ File uploaded successfully: 1758593459_2.png (301266 bytes)
+[23-Sep-2025 04:10:59 Europe/Berlin] ✅ File uploaded successfully: 1758593459_3.jpg (17618 bytes)
+[23-Sep-2025 04:10:59 Europe/Berlin] ✅ File uploaded successfully: 1758593459_4.png (220769 bytes)
+[23-Sep-2025 04:10:59 Europe/Berlin] 📁 Photos to save: uploads/1758593459_0.png,uploads/1758593459_1.jpg,uploads/1758593459_2.png,uploads/1758593459_3.jpg,uploads/1758593459_4.png
+[23-Sep-2025 04:10:59 Europe/Berlin] 📧 User email: tamimjustcse21@gmail.com
+[23-Sep-2025 04:10:59 Europe/Berlin] 📝 Action: publish
+[23-Sep-2025 04:10:59 Europe/Berlin] 📊 Status: published
+[23-Sep-2025 04:10:59 Europe/Berlin] 🔗 Attempting database connection...
+[23-Sep-2025 04:10:59 Europe/Berlin] ✅ Database connection successful
+[23-Sep-2025 04:10:59 Europe/Berlin] ✅ Property saved successfully: Shopnil Chatrabash (ID: 9) by tamimjustcse21@gmail.com
+[23-Sep-2025 04:10:59 Europe/Berlin] 📸 5 photos uploaded
+[23-Sep-2025 04:10:59 Europe/Berlin] 🔌 Database connection closed
+[23-Sep-2025 04:10:59 Europe/Berlin] === PROPERTY SAVE REQUEST COMPLETED ===
+[23-Sep-2025 04:15:54 Europe/Berlin] === PROCESS REQUEST ===
+[23-Sep-2025 04:15:54 Europe/Berlin] Method: POST
+[23-Sep-2025 04:15:54 Europe/Berlin] POST Data Received: Array
+(
+    [action] => login
+    [email] => tamimjustcse21@gmail.com
+    [password] => 12345678
+)
+
+[23-Sep-2025 04:15:54 Europe/Berlin] Attempting login for: tamimjustcse21@gmail.com
+[23-Sep-2025 04:15:54 Europe/Berlin] ✅ Login successful for: tamimjustcse21@gmail.com (Display name: Tamim)
+[23-Sep-2025 04:42:45 Europe/Berlin] fetch_properties.php - Database error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'b.created_at' in 'field list'
+[23-Sep-2025 04:43:02 Europe/Berlin] fetch_properties.php - Database error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'b.created_at' in 'field list'
+[23-Sep-2025 04:43:39 Europe/Berlin] fetch_properties.php - Database error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'b.created_at' in 'field list'
+[23-Sep-2025 04:43:51 Europe/Berlin] fetch_properties.php - Database error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'b.created_at' in 'field list'
+[23-Sep-2025 04:45:11 Europe/Berlin] === fetch_properties.php REQUEST START ===
+[23-Sep-2025 04:45:11 Europe/Berlin] 📧 Requested email: tamimjustcse21@gmail.com
+[23-Sep-2025 04:45:11 Europe/Berlin] 🕐 Request time: 2025-09-23 04:45:11
+[23-Sep-2025 04:45:11 Europe/Berlin] 📧 Trimmed email: 'tamimjustcse21@gmail.com'
+[23-Sep-2025 04:45:11 Europe/Berlin] ✅ Valid email format: tamimjustcse21@gmail.com
+[23-Sep-2025 04:45:11 Europe/Berlin] 🔗 Connecting to database...
+[23-Sep-2025 04:45:11 Europe/Berlin] ✅ Database connection successful
+[23-Sep-2025 04:45:11 Europe/Berlin] 🔍 Testing database connection with simple query...
+[23-Sep-2025 04:45:11 Europe/Berlin] ✅ Database test - Total properties in table: 9
+[23-Sep-2025 04:45:11 Europe/Berlin] 🔍 Querying properties for user: tamimjustcse21@gmail.com
+[23-Sep-2025 04:45:11 Europe/Berlin] ✅ Prepared statement successfully
+[23-Sep-2025 04:45:11 Europe/Berlin] 💥 PDO ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'b.created_at' in 'field list'
+[23-Sep-2025 04:45:11 Europe/Berlin] 💥 SQLSTATE: 42S22
+[23-Sep-2025 04:45:11 Europe/Berlin] === fetch_properties.php REQUEST END ===
+[23-Sep-2025 04:47:40 Europe/Berlin] === fetch_properties.php REQUEST START ===
+[23-Sep-2025 04:47:40 Europe/Berlin] 📧 Requested email: tamimjustcse21@gmail.com
+[23-Sep-2025 04:47:40 Europe/Berlin] 🕐 Request time: 2025-09-23 04:47:40
+[23-Sep-2025 04:47:40 Europe/Berlin] 📧 Trimmed email: 'tamimjustcse21@gmail.com'
+[23-Sep-2025 04:47:40 Europe/Berlin] ✅ Valid email format: tamimjustcse21@gmail.com
+[23-Sep-2025 04:47:40 Europe/Berlin] 🔗 Attempting database connection...
+[23-Sep-2025 04:47:40 Europe/Berlin] 🔗 Host: localhost, DB: basa_khuji, User: root
+[23-Sep-2025 04:47:40 Europe/Berlin] ✅ PDO connection successful
+[23-Sep-2025 04:47:40 Europe/Berlin] 🔍 Testing connection with simple query...
+[23-Sep-2025 04:47:40 Europe/Berlin] ✅ Connection test successful: {"test":1}
+[23-Sep-2025 04:47:40 Europe/Berlin] 🔍 Checking if properties table exists...
+[23-Sep-2025 04:47:40 Europe/Berlin] ✅ Properties table exists
+[23-Sep-2025 04:47:40 Europe/Berlin] ✅ Table structure check - has user_email column: yes
+[23-Sep-2025 04:47:40 Europe/Berlin] 🔍 Querying properties for user: tamimjustcse21@gmail.com
+[23-Sep-2025 04:47:40 Europe/Berlin] 🔍 Looking for exact match on user_email = 'tamimjustcse21@gmail.com'
+[23-Sep-2025 04:47:40 Europe/Berlin] 💥 PDO ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'b.created_at' in 'field list'
+[23-Sep-2025 04:47:40 Europe/Berlin] 💥 Error Code: 42S22
+[23-Sep-2025 04:47:40 Europe/Berlin] === fetch_properties.php REQUEST END ===
+[23-Sep-2025 04:47:40 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined method PDOException::getSqlState() in C:\xampp\htdocs\basa_khuji\fetch_properties.php:193
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\basa_khuji\fetch_properties.php on line 193

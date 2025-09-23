@@ -21,32 +21,27 @@ try {
         exit;
     }
 
-    // First get user_id from email
-    $userStmt = $pdo->prepare("SELECT id FROM users WHERE email = ?");
-    $userStmt->execute([$email]);
-    $user = $userStmt->fetch(PDO::FETCH_ASSOC);
-    
-    if (!$user) {
-        echo json_encode(['success' => false, 'message' => 'User not found']);
-        exit;
-    }
-
-    $user_id = $user['id'];
-
+    // Simple query - just get user's properties with existing is_booked status
     $stmt = $pdo->prepare("
-        SELECT p.*, 
-               CASE WHEN COUNT(b.id) > 0 THEN 1 ELSE 0 END as is_booked
-        FROM properties p 
-        LEFT JOIN booked b ON p.id = b.property_id 
-        WHERE p.user_id = ? 
-        GROUP BY p.id
+        SELECT id, title, type, bedrooms, bathrooms, address, city, state, zip_code, 
+               rent_amount, security_deposit, lease_term, description, amenities, 
+               photos, status, is_booked, created_at, updated_at
+        FROM properties 
+        WHERE user_email = ?
+        ORDER BY created_at DESC
     ");
-    $stmt->execute([$user_id]);
+    
+    $stmt->execute([$email]);
     $properties = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    error_log("fetch_properties.php - Found " . count($properties) . " properties for user_id: " . $user_id);
+    error_log("fetch_properties.php - Found " . count($properties) . " properties for: " . $email);
 
-    echo json_encode(['success' => true, 'properties' => $properties]);
+    echo json_encode([
+        'success' => true, 
+        'properties' => $properties,
+        'count' => count($properties)
+    ]);
+
 } catch (PDOException $e) {
     error_log("fetch_properties.php - Database error: " . $e->getMessage());
     echo json_encode(['success' => false, 'message' => 'Database error: ' . $e->getMessage()]);

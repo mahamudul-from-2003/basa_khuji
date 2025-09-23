@@ -883,7 +883,7 @@ function initTabNavigation() {
                     
                     // Load dynamic content for specific tabs
                     if (tabId === 'my-properties' && userData && userData.id) {
-                        loadMyProperties(userData.id);
+                        loadMyProperties(userEmail);
                     } else if (tabId === 'booked-properties' && userEmail) {
                         loadBookedProperties(userEmail);
                     } else if (tabId === 'wishlist' && userEmail) {
@@ -1100,38 +1100,43 @@ function showMessage(message, type = "info") {
     setTimeout(() => messageDiv.remove(), 3000);
 }
 
-// Load My Properties
-async function loadMyProperties(userId) {
-    console.log("🏠 Loading my properties for user ID:", userId);
+// Clean Load My Properties
+async function loadMyProperties(userEmail) {
+    console.log("🏠 Loading my properties for:", userEmail);
+    
     const grid = document.querySelector('#my-properties .property-grid');
     if (!grid) return;
 
-    grid.innerHTML = '<div style="text-align: center; padding: 20px;"><i class="fas fa-spinner fa-spin"></i> Loading properties...</div>';
+    // Show loading
+    grid.innerHTML = '<div style="text-align: center; padding: 40px;"><i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: #4a6491;"></i><p>Loading your properties...</p></div>';
 
     try {
         const url = `fetch_properties.php?email=${encodeURIComponent(userEmail)}`;
-        console.log("📡 Fetching properties URL:", url);
+        console.log("📡 Fetching:", url);
         
-        const res = await fetch(url);
-        console.log("📊 Properties response status:", res.status);
+        const response = await fetch(url);
+        const data = await response.json();
         
-        if (!res.ok) {
-            const errorText = await res.text();
-            console.error("❌ Properties HTTP Error:", errorText);
-            throw new Error(`HTTP ${res.status}: ${res.statusText}`);
-        }
-        
-        const data = await res.json();
-        console.log("📥 Properties response:", data);
+        console.log("📥 Response:", data);
         
         if (data.success) {
             renderProperties(grid, data.properties, 'my');
+            console.log("✅ Loaded", data.count, "properties");
         } else {
-            grid.innerHTML = `<p style="text-align: center; padding: 20px; color: #666;">${data.message || 'No properties found.'}</p>`;
+            grid.innerHTML = `<div style="text-align: center; padding: 40px;">
+                <i class="fas fa-home" style="font-size: 3rem; color: #ddd; margin-bottom: 15px;"></i>
+                <p style="color: #666;">${data.message || 'No properties found'}</p>
+                <p style="color: #999; font-size: 14px;">Add your first property to get started!</p>
+            </div>`;
         }
     } catch (error) {
-        console.error('Error loading my properties:', error);
-        grid.innerHTML = `<p style="text-align: center; padding: 20px; color: #e74c3c;">Error loading properties: ${error.message}</p>`;
+        console.error('Error loading properties:', error);
+        grid.innerHTML = `<div style="text-align: center; padding: 40px;">
+            <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #e74c3c; margin-bottom: 15px;"></i>
+            <p style="color: #e74c3c;">Error loading properties</p>
+            <p style="color: #999;">${error.message}</p>
+            <button class="btn" onclick="loadMyProperties('${userEmail}')">Try Again</button>
+        </div>`;
     }
 }
 
@@ -1206,61 +1211,124 @@ async function loadWishlist(email) {
 }
 
 // Render property cards dynamically
+// Render property cards dynamically (Updated for is_booked field)
 function renderProperties(grid, properties, type) {
-    console.log(`🏠 Rendering ${properties.length} ${type} properties`);
+    console.log(`🏠 Rendering ${properties.length || 0} ${type} properties`);
     grid.innerHTML = '';
     
     if (!properties || properties.length === 0) {
-        grid.innerHTML = '<p style="text-align: center; padding: 40px; color: #666; font-style: italic;">No properties found.</p>';
+        const emptyMessage = type === 'my' ? 
+            '<div style="text-align: center; padding: 40px; color: #666; font-style: italic;">No properties found. <button class="btn" onclick="window.location.href=\'add_property.html\'" style="margin-top: 10px;">Add your first property</button></div>' :
+            '<div style="text-align: center; padding: 40px; color: #666; font-style: italic;">No properties found.</div>';
+        grid.innerHTML = emptyMessage;
         return;
     }
 
     properties.forEach((prop, index) => {
         console.log(`📋 Rendering property ${index + 1}:`, prop);
         
+        // Get first photo or use placeholder
+        const firstPhoto = prop.photos ? prop.photos.split(',')[0] : null;
+        const imageSrc = firstPhoto && firstPhoto.trim() ? 
+            `uploads/${firstPhoto}` : 
+            `https://source.unsplash.com/random/400x200/?house&sig=${prop.id || index}`;
+        
+        // Format rent amount (Nepali Rupees)
+        const rentAmount = parseFloat(prop.rent_amount || 0).toLocaleString('en-NP');
+        
+        // Booking status from is_booked field (0 = available, 1 = booked)
+        const isBooked = parseInt(prop.is_booked) === 1;
+        const statusClass = isBooked ? 'status-booked' : 'status-available';
+        const statusText = isBooked ? 'Booked' : 'Available';
+        const statusIcon = isBooked ? 'fas fa-check-circle' : 'fas fa-clock';
+        
+        // Format status for display
+        const statusBadge = type === 'my' ? `
+            <div class="property-status ${statusClass}" style="display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 500; margin-bottom: 10px;">
+                <i class="${statusIcon}" style="margin-right: 5px;"></i>
+                ${statusText}
+            </div>
+        ` : '';
+
         const card = document.createElement('div');
         card.className = 'property-card';
+        card.style.cursor = 'pointer';
+        card.onclick = () => viewPropertyDetails(prop.id);
+        
         card.innerHTML = `
-            <img src="https://source.unsplash.com/random/1000x200/?house&sig=${prop.id || index}" 
+            <img src="${imageSrc}" 
                  alt="${prop.title || 'Property'}" 
                  class="property-img" 
-                 onerror="this.src='https://via.placeholder.com/400x200?text=No+Image'" />
-            <div class="property-details">
-                <h3>${prop.title || 'Untitled Property'}</h3>
-                <div class="property-location">
-                    <i class="fas fa-map-marker-alt"></i> 
-                    ${prop.address || 'N/A'}, ${prop.city || 'N/A'}, ${prop.state || 'N/A'} ${prop.zip_code || ''}
+                 onerror="this.src='https://via.placeholder.com/400x200?text=${encodeURIComponent(prop.title || 'No Image')}'"
+                 style="object-fit: cover;"
+                 loading="lazy" />
+            <div class="property-details" style="padding: 20px;">
+                <h3 style="font-size: 18px; margin-bottom: 8px; color: #2c3e50;">${prop.title || 'Untitled Property'}</h3>
+                
+                <!-- Status Badge (only for My Properties) -->
+                ${type === 'my' ? statusBadge : ''}
+                
+                <!-- Location -->
+                <div class="property-location" style="display: flex; align-items: center; color: #666; margin-bottom: 12px; font-size: 14px;">
+                    <i class="fas fa-map-marker-alt" style="margin-right: 5px; color: #4a6491;"></i> 
+                    ${prop.address ? prop.address.substring(0, 30) + (prop.address.length > 30 ? '...' : '') : 'N/A'}, 
+                    ${prop.city || 'N/A'}
+                    ${prop.state ? `, ${prop.state}` : ''}
+                    ${prop.zip_code ? ` ${prop.zip_code}` : ''}
                 </div>
-                <div class="property-features">
-                    <span><i class="fas fa-bed"></i> ${prop.bedrooms || 'N/A'} Beds</span>
-                    <span><i class="fas fa-bath"></i> ${prop.bathrooms || 'N/A'} Baths</span>
-                    <span><i class="fas fa-ruler-combined"></i> N/A sq.ft.</span>
+                
+                <!-- Features -->
+                <div class="property-features" style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; color: #666;">
+                    <span><i class="fas fa-bed" style="margin-right: 4px;"></i> ${prop.bedrooms || 'N/A'} Beds</span>
+                    <span><i class="fas fa-bath" style="margin-right: 4px;"></i> ${prop.bathrooms || 'N/A'} Baths</span>
+                    <span><i class="fas fa-tag" style="margin-right: 4px;"></i> ${prop.type || 'N/A'}</span>
                 </div>
-                <div class="property-price">NPR ${parseFloat(prop.rent_amount || 0).toLocaleString()}/mo</div>
-                ${type === 'my' ? 
-                    `<span class="property-status ${prop.is_booked ? 'status-booked' : 'status-available'}">
-                        ${prop.is_booked ? 'Booked' : 'Available'}
-                    </span>` : ''
-                }
-                ${type === 'booked' ? 
-                    `<p style="margin: 10px 0; font-size: 14px; color: #666;">
-                        <strong>Booked on:</strong> ${prop.booked_at ? new Date(prop.booked_at).toLocaleDateString() : 'N/A'}
-                    </p>` : ''
-                }
-                ${type === 'wishlist' ? 
-                    `<p style="margin: 10px 0; font-size: 14px; color: #666;">
-                        <strong>Added on:</strong> ${prop.added_at ? new Date(prop.added_at).toLocaleDateString() : 'N/A'}
-                    </p>` : ''
-                }
-                ${type === 'booked' ? 
-                    `<button class="btn btn-outline" style="width: 100%; margin-top: 10px; padding: 8px;">
-                        View Booking Details
-                    </button>` : ''
-                }
+                
+                <!-- Price -->
+                <div class="property-price" style="font-weight: bold; font-size: 20px; color: #4a6491; margin-bottom: ${type === 'my' ? '10px' : '15px'};">
+                    NPR ${rentAmount}/month
+                </div>
+                
+                <!-- Property Status (Published/Draft) -->
+                ${type === 'my' && prop.status ? `
+                    <div style="font-size: 12px; color: ${prop.status === 'published' ? '#27ae60' : '#f39c12'}; margin-bottom: 15px;">
+                        <i class="fas ${prop.status === 'published' ? 'fa-check-circle' : 'fa-file-alt'}"></i>
+                        ${prop.status.charAt(0).toUpperCase() + prop.status.slice(1)}
+                    </div>
+                ` : ''}
+                
+                <!-- Action buttons for My Properties -->
+                ${type === 'my' ? `
+                    <div style="display: flex; gap: 8px; margin-top: 15px;">
+                        <button class="btn" style="flex: 1; padding: 8px 12px; font-size: 14px; background-color: #4a6491;" 
+                                onclick="event.stopPropagation(); editProperty(${prop.id})">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="btn btn-outline" style="flex: 1; padding: 8px 12px; font-size: 14px; border: 1px solid #4a6491; background: transparent; color: #4a6491;"
+                                onclick="event.stopPropagation(); viewPropertyDetails(${prop.id})">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </div>
+                ` : `
+                    <!-- Different buttons for other tabs -->
+                    ${type === 'booked' ? `
+                        <button class="btn" style="width: 100%; margin-top: 10px; padding: 10px; background-color: #27ae60;"
+                                onclick="event.stopPropagation(); viewBookingDetails(${prop.id})">
+                            <i class="fas fa-file-invoice"></i> View Booking Details
+                        </button>
+                    ` : `
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 10px; padding: 8px; border: 1px solid #e74c3c; color: #e74c3c;"
+                                onclick="event.stopPropagation(); removeFrom${type.charAt(0).toUpperCase() + type.slice(1)}(${prop.id})">
+                            <i class="fas fa-trash"></i> Remove
+                        </button>
+                    `}
+                `}
             </div>
         `;
         grid.appendChild(card);
     });
+    
+    console.log(`✅ Successfully rendered ${properties.length} property cards`);
 }
 </script>
   </body>

@@ -358,7 +358,7 @@
         </div>
 
         <form class="property-form" id="property-form" enctype="multipart/form-data">
-            <input type="hidden" name="user_id" value="1"> <!-- You should get this from session -->
+            <input type="hidden" id="user-email" name="user_email" value="">
             
             <div class="form-section">
                 <h2><i class="fas fa-info-circle"></i> Basic Information</h2>
@@ -531,124 +531,193 @@
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const form = document.getElementById('property-form');
-            const messageContainer = document.getElementById('message-container');
-            const loadingIndicator = document.getElementById('loading');
-            const saveDraftBtn = document.getElementById('save-draft');
-            const publishBtn = document.getElementById('publish-listing');
-            const debugToggle = document.getElementById('debug-toggle');
-            const debugContent = document.getElementById('debug-content');
-            const debugOutput = document.getElementById('debug-output');
-            
-            // Toggle debug info
-            debugToggle.addEventListener('click', function() {
-                debugContent.style.display = debugContent.style.display === 'none' ? 'block' : 'none';
-                debugToggle.textContent = debugContent.style.display === 'none' ? 'Show Debug Info' : 'Hide Debug Info';
-            });
-            
-            // Function to show messages
-            function showMessage(message, type) {
-                messageContainer.innerHTML = `<div class="message ${type}">${message}</div>`;
-                
-                // Auto hide after 5 seconds
-                setTimeout(() => {
-                    messageContainer.innerHTML = '';
-                }, 5000);
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('property-form');
+    const messageContainer = document.getElementById('message-container');
+    const loadingIndicator = document.getElementById('loading');
+    const saveDraftBtn = document.getElementById('save-draft');
+    const publishBtn = document.getElementById('publish-listing');
+    const debugToggle = document.getElementById('debug-toggle');
+    const debugContent = document.getElementById('debug-content');
+    const debugOutput = document.getElementById('debug-output');
+    
+    // Function to get user email from localStorage
+    function getUserEmail() {
+        try {
+            const userData = localStorage.getItem('user');
+            if (userData) {
+                const user = JSON.parse(userData);
+                return user.email || null;
             }
-            
-            // Handle form submission
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
-                
-                // Basic validation
-                let valid = true;
-                const requiredFields = form.querySelectorAll('[required]');
-                
-                requiredFields.forEach(field => {
-                    if (!field.value.trim()) {
-                        valid = false;
-                        field.style.borderColor = 'red';
-                    } else {
-                        field.style.borderColor = '';
-                    }
-                });
-                
-                if (!valid) {
-                    showMessage('Please fill in all required fields.', 'error');
-                    return;
-                }
-                
-                // Show loading indicator
-                loadingIndicator.style.display = 'block';
-                publishBtn.disabled = true;
-                
-                // Create FormData object to handle file uploads
-                const formData = new FormData(form);
-                formData.append('action', 'publish');
-                
-                // Debug: Show form data
-                let formDataDebug = "Form Data:\n";
-                for (let pair of formData.entries()) {
-                    formDataDebug += pair[0] + ': ' + pair[1] + '\n';
-                }
-                debugOutput.textContent = formDataDebug;
-                
-                // Send data to server using Fetch API
-                fetch('save_property.php', {
-                    method: 'POST',
-                    body: formData
-                })
-                .then(response => {
-                    debugOutput.textContent += '\n\nResponse Status: ' + response.status;
-                    return response.json();
-                })
-                .then(data => {
-                    loadingIndicator.style.display = 'none';
-                    publishBtn.disabled = false;
-                    
-                    // Add response to debug output
-                    debugOutput.textContent += '\n\nResponse Data:\n' + JSON.stringify(data, null, 2);
-                    
-                    if (data.success) {
-                        showMessage('Property published successfully!', 'success');
-                        form.reset();
-                    } else {
-                        showMessage('Error: ' + data.message, 'error');
-                    }
-                })
-                .catch(error => {
-                    loadingIndicator.style.display = 'none';
-                    publishBtn.disabled = false;
-                    showMessage('Network error. Please try again.', 'error');
-                    debugOutput.textContent += '\n\nError: ' + error.message;
-                    console.error('Error:', error);
-                });
-            });
-            
-            // Save as draft functionality
-            saveDraftBtn.addEventListener('click', function() {
-                const formData = new FormData(form);
-                formData.append('action', 'draft');
-                
-                fetch('save_property.php', {
-                    method: 'POST',
-                    body: formData
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        showMessage('Draft saved successfully!', 'success');
-                    } else {
-                        showMessage('Error: ' + data.message, 'error');
-                    }
-                })
-                .catch(error => {
-                    showMessage('Network error. Please try again.', 'error');
-                    console.error('Error:', error);
-                });
-            });
+            return null;
+        } catch (e) {
+            console.error('Error reading user data from localStorage:', e);
+            return null;
+        }
+    }
+    
+    // Function to set user email in form
+    function setUserEmail() {
+        const userEmail = localStorage.getItem("userEmail");
+        const userEmailInput = document.getElementById('user-email');
+        
+        if (userEmail && userEmailInput) {
+            userEmailInput.value = userEmail;
+        }
+        
+        return userEmail;
+    }
+    
+    // Initialize user email on page load
+    const currentUserEmail = setUserEmail();
+    
+    // Toggle debug info
+    debugToggle.addEventListener('click', function() {
+        debugContent.style.display = debugContent.style.display === 'none' ? 'block' : 'none';
+        debugToggle.textContent = debugContent.style.display === 'none' ? 'Show Debug Info' : 'Hide Debug Info';
+    });
+    
+    // Function to show messages
+    function showMessage(message, type) {
+        messageContainer.innerHTML = `<div class="message ${type}">${message}</div>`;
+        
+        // Auto hide after 5 seconds
+        setTimeout(() => {
+            messageContainer.innerHTML = '';
+        }, 5000);
+    }
+    
+    // Handle form submission
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Check if user is logged in
+        const userEmail = localStorage.getItem("userEmail");
+        if (!userEmail) {
+            showMessage('Please log in to publish a property.', 'error');
+            debugOutput.textContent = '❌ No user email found in localStorage';
+            return;
+        }
+        
+        // Set the user email in the hidden input
+        const userEmailInput = document.getElementById('user-email');
+        if (userEmailInput) {
+            userEmailInput.value = userEmail;
+        }
+        
+        // Basic validation
+        let valid = true;
+        const requiredFields = form.querySelectorAll('[required]');
+        
+        requiredFields.forEach(field => {
+            if (!field.value.trim()) {
+                valid = false;
+                field.style.borderColor = 'red';
+            } else {
+                field.style.borderColor = '';
+            }
         });
-    </script>
+        
+        if (!valid) {
+            showMessage('Please fill in all required fields.', 'error');
+            return;
+        }
+        
+        // Show loading indicator
+        loadingIndicator.style.display = 'block';
+        publishBtn.disabled = true;
+        
+        // Create FormData object to handle file uploads
+        const formData = new FormData(form);
+        formData.append('action', 'publish');
+        formData.append('user_email', userEmail); // Add user email explicitly
+        
+        // Debug: Show form data
+        let formDataDebug = "Form Data:\n";
+        formDataDebug += "user_email: " + userEmail + "\n";
+        for (let pair of formData.entries()) {
+            formDataDebug += pair[0] + ': ' + pair[1] + '\n';
+        }
+        debugOutput.textContent = formDataDebug;
+        
+        // Send data to server using Fetch API
+        fetch('save_property.php', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => {
+            debugOutput.textContent += '\n\nResponse Status: ' + response.status;
+            return response.json();
+        })
+        .then(data => {
+            loadingIndicator.style.display = 'none';
+            publishBtn.disabled = false;
+            
+            // Add response to debug output
+            debugOutput.textContent += '\n\nResponse Data:\n' + JSON.stringify(data, null, 2);
+            
+            if (data.success) {
+                showMessage('Property published successfully!', 'success');
+                form.reset();
+                // Optionally clear user email input after successful submission
+                if (document.getElementById('user-email')) {
+                    document.getElementById('user-email').value = '';
+                }
+            } else {
+                showMessage('Error: ' + data.message, 'error');
+            }
+        })
+        .catch(error => {
+            loadingIndicator.style.display = 'none';
+            publishBtn.disabled = false;
+            showMessage('Network error. Please try again.', 'error');
+            debugOutput.textContent += '\n\nError: ' + error.message;
+            console.error('Error:', error);
+        });
+    });
+    
+    // Save as draft functionality
+    saveDraftBtn.addEventListener('click', function() {
+        // Check if user is logged in for draft as well
+        const userEmail = localStorage.getItem("userEmail");
+        if (!userEmail) {
+            showMessage('Please log in to save a draft.', 'error');
+            return;
+        }
+        
+        // Set the user email in the hidden input
+        const userEmailInput = document.getElementById('user-email');
+        if (userEmailInput) {
+            userEmailInput.value = userEmail;
+        }
+        
+        const formData = new FormData(form);
+        formData.append('action', 'draft');
+        formData.append('user_email', userEmail); // Add user email explicitly
+        
+        fetch('save_property.php', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showMessage('Draft saved successfully!', 'success');
+            } else {
+                showMessage('Error: ' + data.message, 'error');
+            }
+        })
+        .catch(error => {
+            showMessage('Network error. Please try again.', 'error');
+            console.error('Error:', error);
+        });
+    });
+    
+    // Debug: Show initial user email status
+    if (debugContent.style.display !== 'none') {
+        debugOutput.textContent = `Initial User Email: ${currentUserEmail || 'Not found in localStorage'}`;
+    }
+});
+</script>
 </body>
 </html>
