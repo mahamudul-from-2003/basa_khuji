@@ -79,20 +79,55 @@
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
         }
 
-        .property-image {
+        .property-main-image {
             height: 400px;
             overflow: hidden;
+            position: relative;
         }
 
-        .property-image img {
+        .property-main-image img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             transition: transform 0.5s;
         }
 
-        .property-image:hover img {
+        .property-main-image:hover img {
             transform: scale(1.05);
+        }
+
+        .image-gallery {
+            display: flex;
+            gap: 0.5rem;
+            padding: 1rem;
+            overflow-x: auto;
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+        }
+
+        .gallery-thumb {
+            flex: 0 0 auto;
+            width: 80px;
+            height: 60px;
+            border-radius: 5px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .gallery-thumb:hover {
+            border-color: #3498db;
+        }
+
+        .gallery-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-thumb.active {
+            border-color: #ff6b6b;
         }
 
         .property-content {
@@ -402,8 +437,18 @@
                 gap: 1rem;
             }
             
-            .property-image {
+            .property-main-image {
                 height: 300px;
+            }
+            
+            .image-gallery {
+                padding: 0.5rem;
+                gap: 0.25rem;
+            }
+            
+            .gallery-thumb {
+                width: 60px;
+                height: 45px;
             }
             
             .property-actions {
@@ -557,32 +602,74 @@
                 minimumFractionDigits: 0
             }).format(property.rent_amount);
             
-            // Amenities
-            const amenities = property.amenities ? property.amenities.split(',') : [];
-            const amenitiesHtml = amenities.map(amenity => 
-                `<div class="property-feature"><i class="fas fa-check-circle"></i> ${amenity.trim()}</div>`
-            ).join('');
-
+            // Handle images - Use primary_image from backend
+            let primaryImageSrc = 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80';
+            let galleryHtml = '';
+            
+            if (property.primary_image) {
+                primaryImageSrc = property.primary_image;
+            } else if (property.photos && property.photos.trim()) {
+                // Fallback: Parse first image from photos string
+                const firstPhoto = property.photos.split(',')[0].trim();
+                primaryImageSrc = firstPhoto.startsWith('uploads/') ? firstPhoto : 'uploads/' + firstPhoto;
+            }
+            
+            // Build gallery if multiple images available
+            let images = [];
+            if (property.images && property.images.length > 0) {
+                images = property.images;
+            } else if (property.photos && property.photos.trim()) {
+                // Fallback: Parse all photos
+                const photoPaths = property.photos.split(',').map(path => path.trim()).filter(path => path);
+                images = photoPaths.map((path, index) => ({
+                    path: path.startsWith('uploads/') ? path : 'uploads/' + path,
+                    is_primary: index === 0
+                }));
+            }
+            
+            const totalImages = images.length;
+            if (totalImages > 1) {
+                const galleryImages = images.slice(0, 6); // Show up to 6 thumbnails
+                galleryHtml = `
+                    <div class="image-gallery">
+                        ${galleryImages.map((img, index) => `
+                            <div class="gallery-thumb ${img.is_primary ? 'active' : ''}" onclick="changeMainImage('${img.path}')">
+                                <img src="${img.path}" alt="Gallery Image ${index + 1}" onerror="this.src='https://via.placeholder.com/80x60?text=No+Img';">
+                            </div>
+                        `).join('')}
+                        ${totalImages > 6 ? `<div class="gallery-thumb" style="background: #f0f0f0; display: flex; align-items: center; justify-content: center; color: #999; font-size: 0.8rem;">+${totalImages - 6}</div>` : ''}
+                    </div>
+                `;
+            }
+            
+            // Amenities as tags
+            let amenitiesHtml = '';
+            if (property.amenities && property.amenities.trim()) {
+                const amenities = property.amenities.split(',').map(a => a.trim()).filter(a => a);
+                amenitiesHtml = amenities.map(amenity => 
+                    `<span class="amenity-tag">${amenity}</span>`
+                ).join('');
+            }
+            
             // Check if property is already in wishlist
             const isInWishlist = checkIfInWishlist(property.id);
 
             propertyDetails.innerHTML = `
-                <div class="property-image">
-                    <img src="${property.photos ? property.photos : 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80'}" alt="${property.title}">
+                <div class="property-main-image">
+                    <img src="${primaryImageSrc}" alt="${property.title}" onerror="this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80';">
                 </div>
+                ${galleryHtml}
                 <div class="property-content">
-                    <h2 class="property-title">${property.title}</h2>
-                    <p class="property-address"><i class="fas fa-map-marker-alt"></i> ${property.address}, ${property.city}, ${property.state} ${property.zip_code}</p>
+                    <h2 class="property-title">${property.title || 'Untitled Property'}</h2>
+                    <p class="property-address"><i class="fas fa-map-marker-alt"></i> ${property.address || ''}, ${property.city || ''}, ${property.state || ''} ${property.zip_code || ''}</p>
                     <div class="property-price">${formattedPrice}<span>/month</span></div>
                     <div class="property-features">
-                        <div class="property-feature"><i class="fas fa-bed"></i> ${property.bedrooms} Bedrooms</div>
-                        <div class="property-feature"><i class="fas fa-bath"></i> ${property.bathrooms} Bathrooms</div>
-                        <div class="property-feature"><i class="fas fa-ruler-combined"></i> ${property.square_feet} sq ft</div>
+                        <div class="property-feature"><i class="fas fa-bed"></i> ${property.bedrooms || 0} Bedrooms</div>
+                        <div class="property-feature"><i class="fas fa-bath"></i> ${property.bathrooms || 0} Bathrooms</div>
+                        ${property.square_feet ? `<div class="property-feature"><i class="fas fa-ruler-combined"></i> ${property.square_feet} sq ft</div>` : ''}
                     </div>
-                    <p class="property-description">${property.description}</p>
-                    <div class="property-features">
-                        ${amenitiesHtml}
-                    </div>
+                    <p class="property-description">${property.description || 'No description available.'}</p>
+                    ${amenitiesHtml ? `<div class="property-amenities">${amenitiesHtml}</div>` : ''}
                     <div class="property-actions">
                         <button class="btn btn-primary" id="book-property">Book Property</button>
                         <button class="btn btn-secondary" id="add-wishlist" data-id="${property.id}" data-in-wishlist="${isInWishlist}">
@@ -619,6 +706,17 @@
                     addToWishlist(propertyId, userEmail, this);
                 }
             });
+        }
+
+        // Gallery interaction
+        function changeMainImage(imageSrc) {
+            const mainImage = document.querySelector('.property-main-image img');
+            if (mainImage) {
+                mainImage.src = imageSrc;
+                // Update active thumbnail
+                document.querySelectorAll('.gallery-thumb').forEach(thumb => thumb.classList.remove('active'));
+                event.target.parentElement.classList.add('active');
+            }
         }
 
         function showBookingModal(propertyId) {

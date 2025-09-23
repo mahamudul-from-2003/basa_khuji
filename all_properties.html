@@ -1,607 +1,1122 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Basa Khuji - Find Your Perfect Home</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f5f7fa;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      header {
+        background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+        color: white;
+        padding: 1rem 2rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .header-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo i {
+        font-size: 2rem;
+      }
+
+      .logo h1 {
+        font-size: 1.8rem;
+        font-weight: 700;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      nav a:hover {
+        color: #ffd700;
+      }
+
+      .hero {
+        background: url("https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1173&q=80")
+          no-repeat center center/cover;
+        height: 450px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+      }
+
+      .hero-content {
+        text-align: center;
+        color: white;
+        z-index: 1;
+        max-width: 800px;
+        padding: 0 2rem;
+      }
+
+      .hero-content h2 {
+        font-size: 2.8rem;
+        margin-bottom: 1rem;
+      }
+
+      .hero-content p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+      }
+
+      .search-bar {
+        display: flex;
+        max-width: 700px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 50px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .search-bar input {
+        flex: 1;
+        padding: 1rem 1.5rem;
+        border: none;
+        outline: none;
+        font-size: 1rem;
+      }
+
+      .search-bar button {
+        background: #ff6b6b;
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        cursor: pointer;
+        font-weight: 600;
+        transition: background 0.3s;
+      }
+
+      .search-bar button:hover {
+        background: #ff5252;
+      }
+
+      .search-bar button:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 0 1.5rem;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+        color: #2c3e50;
+        position: relative;
+        padding-bottom: 0.5rem;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 60px;
+        height: 4px;
+        background: #ff6b6b;
+        border-radius: 2px;
+      }
+
+      .filters {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        margin-bottom: 2rem;
+      }
+
+      .filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .filter-group {
+        flex: 1;
+        min-width: 200px;
+      }
+
+      .filter-group.full-width {
+        flex: 100%;
+        min-width: 300px;
+      }
+
+      .filter-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: #2c3e50;
+      }
+
+      .filter-group select,
+      .filter-group input {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 1rem;
+      }
+
+      .filter-group input:focus {
+        border-color: #3498db;
+        box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+      }
+
+      .filter-buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 1rem;
+      }
+
+      .btn {
+        padding: 0.8rem 1.5rem;
+        border: none;
+        border-radius: 5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .btn-primary {
+        background: #3498db;
+        color: white;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background: #2980b9;
+      }
+
+      .btn-outline {
+        background: transparent;
+        border: 1px solid #ddd;
+        color: #333;
+      }
+
+      .btn-outline:hover {
+        background: #f5f5f5;
+      }
+
+      .search-results-info {
+        background: #e8f5e8;
+        border: 1px solid #4caf50;
+        color: #2e7d32;
+        padding: 1rem;
+        border-radius: 5px;
+        margin-bottom: 1rem;
+        display: none;
+      }
+
+      .properties-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .property-card {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .property-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .property-image {
+        height: 200px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .property-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+
+      .property-card:hover .property-image img {
+        transform: scale(1.05);
+      }
+
+      .property-image-placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8f9fa;
+        color: #6c757d;
+        font-size: 3rem;
+      }
+
+      .property-content {
+        padding: 1.5rem;
+      }
+
+      .property-price {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 0.5rem;
+      }
+
+      .property-price span {
+        font-size: 0.9rem;
+        font-weight: 400;
+        color: #7f8c8d;
+      }
+
+      .property-title {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+        color: #2c3e50;
+      }
+
+      .property-address {
+        color: #7f8c8d;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+      }
+
+      .property-features {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #eee;
+      }
+
+      .property-feature {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #7f8c8d;
+      }
+
+      .property-feature i {
+        color: #3498db;
+      }
+
+      .property-description {
+        margin-bottom: 1.5rem;
+        color: #555;
+        line-height: 1.6;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .property-amenities {
+        margin-bottom: 1.5rem;
+      }
+
+      .amenity-tag {
+        display: inline-block;
+        background: #e3f2fd;
+        color: #1976d2;
+        padding: 0.2rem 0.6rem;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        margin-right: 0.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      /* Enhanced Image Gallery Styles for Multiple Images */
+      .property-image-wrapper {
+        position: relative;
+      }
+
+      .property-image {
+        overflow: hidden;
+        border-radius: 10px 10px 0 0;
+      }
+
+      .image-gallery {
+        position: absolute;
+        bottom: 8px;
+        left: 8px;
+        right: 8px;
+        display: flex;
+        gap: 4px;
+        padding: 4px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 6px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .gallery-thumb img {
+        transition: transform 0.2s ease;
+      }
+
+      .gallery-thumb img:hover {
+        transform: scale(1.05);
+      }
+
+      .gallery-remaining:hover {
+        transform: scale(1.05);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .image-count-badge {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+        color: white;
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+      }
+
+      .image-count-badge i {
+        font-size: 0.8rem;
+      }
+
+      .amenity-tag {
+        display: inline-block;
+        background: #e3f2fd;
+        color: #1976d2;
+        padding: 0.15rem 0.5rem;
+        border-radius: 10px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        margin: 0 0.2rem 0.2rem 0;
+        border: 1px solid #bbdefb;
+      }
+
+      .property-actions {
+        align-items: center;
+      }
+
+      .btn-favorite:hover {
+        background: #e8f4fd !important;
+        border-color: #3498db;
+      }
+
+      .btn-favorite.active {
+        background: #fff5f5 !important;
+        border-color: #ff6b6b;
+        color: #ff6b6b;
+      }
+
+      .btn-favorite.active i {
+        color: #ff6b6b;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        .image-gallery {
+          bottom: 4px;
+          left: 4px;
+          right: 4px;
+          gap: 2px;
+          padding: 2px;
         }
 
-        body {
-            background-color: #f5f7fa;
-            color: #333;
-            line-height: 1.6;
+        .gallery-thumb img,
+        .gallery-remaining {
+          width: 40px !important;
+          height: 28px !important;
         }
 
-        header {
-            background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
-            color: white;
-            padding: 1rem 2rem;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .header-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .logo i {
-            font-size: 2rem;
-        }
-
-        .logo h1 {
-            font-size: 1.8rem;
-            font-weight: 700;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: #ffd700;
-        }
-
-        .hero {
-            background: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1173&q=80') no-repeat center center/cover;
-            height: 450px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .hero::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-        }
-
-        .hero-content {
-            text-align: center;
-            color: white;
-            z-index: 1;
-            max-width: 800px;
-            padding: 0 2rem;
-        }
-
-        .hero-content h2 {
-            font-size: 2.8rem;
-            margin-bottom: 1rem;
-        }
-
-        .hero-content p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-        }
-
-        .search-bar {
-            display: flex;
-            max-width: 700px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 50px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        .search-bar input {
-            flex: 1;
-            padding: 1rem 1.5rem;
-            border: none;
-            outline: none;
-            font-size: 1rem;
-        }
-
-        .search-bar button {
-            background: #ff6b6b;
-            color: white;
-            border: none;
-            padding: 1rem 2rem;
-            cursor: pointer;
-            font-weight: 600;
-            transition: background 0.3s;
-        }
-
-        .search-bar button:hover {
-            background: #ff5252;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 2rem auto;
-            padding: 0 1.5rem;
-        }
-
-        .section-title {
-            font-size: 1.8rem;
-            margin-bottom: 2rem;
-            color: #2c3e50;
-            position: relative;
-            padding-bottom: 0.5rem;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 60px;
-            height: 4px;
-            background: #ff6b6b;
-            border-radius: 2px;
-        }
-
-        .filters {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            margin-bottom: 2rem;
-        }
-
-        .filter-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .filter-group {
-            flex: 1;
-            min-width: 200px;
-        }
-
-        .filter-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-            color: #2c3e50;
-        }
-
-        .filter-group select, .filter-group input {
-            width: 100%;
-            padding: 0.8rem;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 1rem;
-        }
-
-        .filter-buttons {
-            display: flex;
-            justify-content: flex-end;
-            gap: 1rem;
-        }
-
-        .btn {
-            padding: 0.8rem 1.5rem;
-            border: none;
-            border-radius: 5px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .btn-primary {
-            background: #3498db;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #2980b9;
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 1px solid #ddd;
-        }
-
-        .btn-outline:hover {
-            background: #f5f5f5;
-        }
-
-        .properties-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .property-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .property-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-        }
-
-        .property-image {
-            height: 200px;
-            overflow: hidden;
-        }
-
-        .property-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s;
-        }
-
-        .property-card:hover .property-image img {
-            transform: scale(1.05);
-        }
-
-        .property-content {
-            padding: 1.5rem;
-        }
-
-        .property-price {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #2c3e50;
-            margin-bottom: 0.5rem;
-        }
-
-        .property-price span {
-            font-size: 0.9rem;
-            font-weight: 400;
-            color: #7f8c8d;
-        }
-
-        .property-title {
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-            color: #2c3e50;
-        }
-
-        .property-address {
-            color: #7f8c8d;
-            margin-bottom: 1rem;
-            font-size: 0.9rem;
+        .image-count-badge {
+          top: 4px;
+          right: 4px;
+          padding: 2px 6px;
+          font-size: 0.7rem;
         }
 
         .property-features {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 1rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid #eee;
+          flex-direction: column;
+          gap: 0.25rem;
         }
 
         .property-feature {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: #7f8c8d;
+          margin-right: 0 !important;
+        }
+      }
+
+      .property-actions button {
+        padding: 0.6rem 1.2rem;
+        border: none;
+        border-radius: 5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .btn-details {
+        background: #3498db;
+        color: white;
+        flex: 1;
+        margin-right: 0.5rem;
+      }
+
+      .btn-details:hover {
+        background: #2980b9;
+      }
+
+      .btn-favorite {
+        background: #f5f5f5;
+        color: #7f8c8d;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .btn-favorite:hover {
+        background: #e8f4fd;
+        color: #ff6b6b;
+      }
+
+      .btn-favorite.active {
+        color: #ff6b6b;
+        background: #fff5f5;
+      }
+
+      .loading {
+        text-align: center;
+        padding: 4rem 2rem;
+        font-size: 1.2rem;
+        color: #7f8c8d;
+        grid-column: 1 / -1;
+      }
+
+      .loading i {
+        animation: spin 1s linear infinite;
+        margin-right: 0.5rem;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .error-message {
+        background: #fee;
+        border: 1px solid #fcc;
+        color: #c33;
+        padding: 1rem;
+        border-radius: 5px;
+        text-align: center;
+        grid-column: 1 / -1;
+      }
+
+      footer {
+        background: #2c3e50;
+        color: white;
+        padding: 3rem 2rem;
+        margin-top: 4rem;
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #aaa;
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 768px) {
+        .header-container {
+          flex-direction: column;
+          gap: 1rem;
         }
 
-        .property-feature i {
-            color: #3498db;
+        nav ul {
+          gap: 1rem;
         }
 
-        .property-description {
-            margin-bottom: 1.5rem;
-            color: #555;
-            line-height: 1.6;
+        .hero-content h2 {
+          font-size: 2rem;
+        }
+
+        .filter-row {
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .properties-grid {
+          grid-template-columns: 1fr;
         }
 
         .property-actions {
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .property-actions button {
-            padding: 0.6rem 1.2rem;
-            border: none;
-            border-radius: 5px;
-            font-weight: 600;
-            cursor: pointer;
+          flex-direction: column;
+          gap: 0.5rem;
         }
 
         .btn-details {
-            background: #3498db;
-            color: white;
+          margin-right: 0;
+          margin-bottom: 0.5rem;
         }
-
-        .btn-details:hover {
-            background: #2980b9;
-        }
-
-        .btn-favorite {
-            background: #f5f5f5;
-            color: #7f8c8d;
-        }
-
-        .btn-favorite:hover {
-            background: #eee;
-        }
-
-        .loading {
-            text-align: center;
-            padding: 2rem;
-            font-size: 1.2rem;
-            color: #7f8c8d;
-        }
-
-        .loading i {
-            animation: spin 1s linear infinite;
-            margin-right: 0.5rem;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        footer {
-            background: #2c3e50;
-            color: white;
-            padding: 3rem ;
-            
-        }
-
-        .copyright {
-            text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: #aaa;
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 768px) {
-            .header-container {
-                flex-direction: column;
-                gap: 1rem;
-            }
-            
-            nav ul {
-                gap: 1rem;
-            }
-            
-            .hero-content h2 {
-                font-size: 2rem;
-            }
-            
-            .filter-row {
-                flex-direction: column;
-                gap: 1rem;
-            }
-            
-            .properties-grid {
-                grid-template-columns: 1fr;
-            }
-        }
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <header>
-        <div class="header-container">
-            <div class="logo">
-                <i class="fas fa-home"></i>
-                <h1>Basa Khuji</h1>
-            </div>
-            <nav>
-                <ul>
-                    <li><a href="homepage.html">Home</a></li>
-                    <li><a href="#">About</a></li>
-                    <li><a href="#">Contact</a></li>
-                </ul>
-            </nav>
+      <div class="header-container">
+        <div class="logo">
+          <i class="fas fa-home"></i>
+          <h1>Basa Khuji</h1>
         </div>
+        <nav>
+          <ul>
+            <li><a href="homepage.html">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
     </header>
 
     <section class="hero">
-        <div class="hero-content">
-            <h2>Find Your Dream Home</h2>
-            <p>Discover the perfect property from our extensive collection of listings</p>
-            <div class="search-bar">
-                <input type="text" placeholder="Search by location, property type, or features...">
-                <button><i class="fas fa-search"></i> Search</button>
-            </div>
+      <div class="hero-content">
+        <h2>Find Your Dream Home</h2>
+        <p>
+          Discover the perfect property from our extensive collection of
+          listings
+        </p>
+        <div class="search-bar">
+          <input
+            type="text"
+            id="hero-search"
+            placeholder="Search by location, property type, or features..."
+          />
+          <button id="hero-search-btn">
+            <i class="fas fa-search"></i> Search
+          </button>
         </div>
+      </div>
     </section>
 
     <div class="container">
-        <h2 class="section-title">Browse Properties</h2>
-        
-        <div class="filters">
-            <div class="filter-row">
-                <div class="filter-group">
-                    <label for="property-type">Property Type</label>
-                    <select id="property-type">
-                        <option value="">Any Type</option>
-                        <option value="apartment">Apartment</option>
-                        <option value="condo">Condo</option>
-                        <option value="house">House</option>
-                    </select>
-                </div>
-                <div class="filter-group">
-                    <label for="bedrooms">Bedrooms</label>
-                    <select id="bedrooms">
-                        <option value="">Any</option>
-                        <option value="1">1+ Bedroom</option>
-                        <option value="2">2+ Bedrooms</option>
-                        <option value="3">3+ Bedrooms</option>
-                        <option value="4">4+ Bedrooms</option>
-                    </select>
-                </div>
-                <div class="filter-group">
-                    <label for="price-range">Price Range</label>
-                    <select id="price-range">
-                        <option value="">Any Price</option>
-                        <option value="0-1000">Under $1,000</option>
-                        <option value="1000-2000">$1,000 - $2,000</option>
-                        <option value="2000-3000">$2,000 - $3,000</option>
-                        <option value="3000+">Over $3,000</option>
-                    </select>
-                </div>
-            </div>
-            <div class="filter-buttons">
-                <button class="btn btn-outline" id="reset-filters">Reset Filters</button>
-                <button class="btn btn-primary" id="apply-filters">Apply Filters</button>
-            </div>
-        </div>
+      <h2 class="section-title">Browse Properties</h2>
 
-        <div class="properties-grid">
-            <!-- Property cards will be loaded here -->
-            <div class="loading">
-                <i class="fas fa-spinner"></i> Loading properties...
-            </div>
+      <div class="search-results-info" id="search-info">
+        <i class="fas fa-info-circle"></i>
+        <span id="results-text"
+          >Found <strong id="results-count">0</strong> properties</span
+        >
+      </div>
+
+      <div class="filters">
+        <div class="filter-row">
+          <div class="filter-group full-width">
+            <label for="search-keywords">Search Keywords</label>
+            <input
+              type="text"
+              id="search-keywords"
+              placeholder="Enter location, amenities, or description keywords..."
+            />
+          </div>
         </div>
+        <div class="filter-row">
+          <div class="filter-group">
+            <label for="property-type">Property Type</label>
+            <select id="property-type">
+              <option value="">Any Type</option>
+              <option value="apartment">Apartment</option>
+              <option value="condo">Condo</option>
+              <option value="house">House</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="bedrooms">Bedrooms</label>
+            <select id="bedrooms">
+              <option value="">Any</option>
+              <option value="1">1+ Bedroom</option>
+              <option value="2">2+ Bedrooms</option>
+              <option value="3">3+ Bedrooms</option>
+              <option value="4">4+ Bedrooms</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="price-range">Price Range</label>
+            <select id="price-range">
+              <option value="">Any Price</option>
+              <option value="0-1000">Under $1,000</option>
+              <option value="1000-2000">$1,000 - $2,000</option>
+              <option value="2000-3000">$2,000 - $3,000</option>
+              <option value="3000+">Over $3,000</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-buttons">
+          <button class="btn btn-outline" id="reset-filters">Reset All</button>
+          <button class="btn btn-primary" id="apply-filters">
+            <i class="fas fa-filter"></i> Apply Filters
+          </button>
+        </div>
+      </div>
+
+      <div class="properties-grid" id="properties-grid">
+        <div class="loading">
+          <i class="fas fa-spinner"></i> Loading properties...
+        </div>
+      </div>
     </div>
 
     <footer>
-        <div class="copyright">
-            <p>&copy; 2025 Basa Khuji. All rights reserved.</p>
-        </div>
+      <div class="copyright">
+        <p>&copy; 2025 Basa Khuji. All rights reserved.</p>
+      </div>
     </footer>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Load properties when page loads
+      document.addEventListener("DOMContentLoaded", function () {
+        // Load properties when page loads
+        fetchProperties();
+
+        // Hero search functionality
+        const heroSearchBtn = document.getElementById("hero-search-btn");
+        const heroSearchInput = document.getElementById("hero-search");
+
+        heroSearchBtn.addEventListener("click", function () {
+          const searchTerm = heroSearchInput.value.trim();
+          if (searchTerm) {
+            document.getElementById("search-keywords").value = searchTerm;
             fetchProperties();
-            
-            // Add event listeners to filter buttons
-            document.getElementById('apply-filters').addEventListener('click', fetchProperties);
-            
-            document.getElementById('reset-filters').addEventListener('click', function() {
-                document.getElementById('property-type').value = '';
-                document.getElementById('bedrooms').value = '';
-                document.getElementById('price-range').value = '';
-                fetchProperties();
-            });
+          }
         });
 
-        function fetchProperties() {
-            const propertiesGrid = document.querySelector('.properties-grid');
-            propertiesGrid.innerHTML = '<div class="loading"><i class="fas fa-spinner"></i> Loading properties...</div>';
-            
-            // Get filter values
-            const propertyType = document.getElementById('property-type').value;
-            const bedrooms = document.getElementById('bedrooms').value;
-            const priceRange = document.getElementById('price-range').value;
-            
-            // Create form data to send to server
-            const formData = new FormData();
-            formData.append('action', 'fetch_properties');
-            formData.append('property_type', propertyType);
-            formData.append('bedrooms', bedrooms);
-            formData.append('price_range', priceRange);
-            
-            // Send request to server
-            fetch('properties_handler.php', {
-                method: 'POST',
-                body: formData
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    displayProperties(data.properties);
-                } else {
-                    propertiesGrid.innerHTML = '<div class="loading">Error loading properties: ' + data.message + '</div>';
-                }
-            })
-            .catch(error => {
-                propertiesGrid.innerHTML = '<div class="loading">Error loading properties. Please try again.</div>';
-                console.error('Error:', error);
-            });
-        }
+        // Allow Enter key in hero search
+        heroSearchInput.addEventListener("keypress", function (e) {
+          if (e.key === "Enter") {
+            heroSearchBtn.click();
+          }
+        });
 
-        function displayProperties(properties) {
-            const propertiesGrid = document.querySelector('.properties-grid');
-            
-            if (properties.length === 0) {
-                propertiesGrid.innerHTML = '<div class="loading">No properties found matching your criteria.</div>';
-                return;
+        // Filter button events
+        document
+          .getElementById("apply-filters")
+          .addEventListener("click", fetchProperties);
+
+        document
+          .getElementById("reset-filters")
+          .addEventListener("click", function () {
+            // Clear all inputs
+            document.getElementById("search-keywords").value = "";
+            document.getElementById("property-type").value = "";
+            document.getElementById("bedrooms").value = "";
+            document.getElementById("price-range").value = "";
+            document.getElementById("hero-search").value = "";
+
+            // Reset results info
+            document.getElementById("search-info").style.display = "none";
+
+            fetchProperties();
+          });
+
+        // Allow Enter key in search keywords field
+        document
+          .getElementById("search-keywords")
+          .addEventListener("keypress", function (e) {
+            if (e.key === "Enter") {
+              fetchProperties();
             }
-            
-            propertiesGrid.innerHTML = '';
-            
-            properties.forEach(property => {
-                const propertyCard = document.createElement('div');
-                propertyCard.className = 'property-card';
-                
-                // Format price
-                const formattedPrice = new Intl.NumberFormat('en-US', {
-                    style: 'currency',
-                    currency: 'USD',
-                    minimumFractionDigits: 0
-                }).format(property.rent_amount);
-                
-                // Create amenities list
-                const amenities = property.amenities ? property.amenities.split(',') : [];
-                const amenitiesHtml = amenities.map(amenity => 
-                    `<span class="amenity-tag">${amenity.trim()}</span>`
-                ).join('');
-                
-                propertyCard.innerHTML = `
-                    <div class="property-image">
-                        <img src="${property.photos ? property.photos : 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80'}" alt="${property.title}">
-                    </div>
-                    <div class="property-content">
-                        <div class="property-price">${formattedPrice}<span>/month</span></div>
-                        <h3 class="property-title">${property.title}</h3>
-                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> ${property.address}, ${property.city}, ${property.state} ${property.zip_code}</p>
-                        <div class="property-features">
-                            <div class="property-feature">
-                                <i class="fas fa-bed"></i> ${property.bedrooms} beds
-                            </div>
-                            <div class="property-feature">
-                                <i class="fas fa-bath"></i> ${property.bathrooms} baths
-                            </div>
-                        </div>
-                        <div class="property-description">${property.description}</div>
-                        ${amenitiesHtml ? `<div class="property-amenities">${amenitiesHtml}</div>` : ''}
-                        <div class="property-actions">
-                            <button class="btn-details" data-id="${property.id}">View Details</button>
-                            <button class="btn-favorite"><i class="far fa-heart"></i></button>
-                        </div>
+          });
+      });
+
+      function fetchProperties() {
+        const propertiesGrid = document.getElementById("properties-grid");
+        const applyBtn = document.getElementById("apply-filters");
+        const heroSearchBtn = document.getElementById("hero-search-btn");
+
+        // Show loading state
+        propertiesGrid.innerHTML =
+          '<div class="loading"><i class="fas fa-spinner"></i> Searching properties...</div>';
+        applyBtn.disabled = true;
+        heroSearchBtn.disabled = true;
+        applyBtn.innerHTML =
+          '<i class="fas fa-spinner fa-spin"></i> Searching...';
+
+        // Get all filter values
+        const searchKeywords = document
+          .getElementById("search-keywords")
+          .value.trim();
+        const propertyType = document.getElementById("property-type").value;
+        const bedrooms = document.getElementById("bedrooms").value;
+        const priceRange = document.getElementById("price-range").value;
+
+        // Create form data
+        const formData = new FormData();
+        formData.append("action", "fetch_properties");
+        formData.append("search_keywords", searchKeywords);
+        formData.append("property_type", propertyType);
+        formData.append("bedrooms", bedrooms);
+        formData.append("price_range", priceRange);
+
+        // Send request to server
+        fetch("properties_handler.php", {
+          method: "POST",
+          body: formData,
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            // Reset button states
+            applyBtn.disabled = false;
+            heroSearchBtn.disabled = false;
+            applyBtn.innerHTML = '<i class="fas fa-filter"></i> Apply Filters';
+
+            if (data.success) {
+              displayProperties(data.properties, data.search_info || {});
+            } else {
+              propertiesGrid.innerHTML = `<div class="error-message">
+                        <i class="fas fa-exclamation-triangle"></i> 
+                        Error: ${data.message || "Failed to load properties"}
+                    </div>`;
+            }
+          })
+          .catch((error) => {
+            // Reset button states
+            applyBtn.disabled = false;
+            heroSearchBtn.disabled = false;
+            applyBtn.innerHTML = '<i class="fas fa-filter"></i> Apply Filters';
+
+            propertiesGrid.innerHTML = `<div class="error-message">
+                    <i class="fas fa-exclamation-triangle"></i> 
+                    Network error. Please check your connection and try again.
+                </div>`;
+            console.error("Error:", error);
+          });
+      }
+
+      function displayProperties(properties, searchInfo = {}) {
+        const propertiesGrid = document.getElementById("properties-grid");
+        const searchInfoDiv = document.getElementById("search-info");
+        const resultsCount = document.getElementById("results-count");
+
+        if (properties.length === 0) {
+          propertiesGrid.innerHTML = `
+                    <div class="loading" style="background: #fff3cd; border: 1px solid #ffeaa7; color: #856404;">
+                        <i class="fas fa-search"></i> 
+                        No properties found matching your criteria.
+                        <br><small>Try adjusting your search or filters</small>
                     </div>
                 `;
-                
-                propertiesGrid.appendChild(propertyCard);
-            });
-
-            // Add event listeners to view details buttons
-            document.querySelectorAll('.btn-details').forEach(button => {
-                button.addEventListener('click', function() {
-                    const propertyId = this.dataset.id;
-                    window.location.href = `property_details.html?id=${propertyId}`;
-                });
-            });
+          searchInfoDiv.style.display = "none";
+          return;
         }
+
+        // Update search info
+        if (searchInfo.keywords || searchInfo.filters) {
+          let infoText = `Found <strong>${properties.length}</strong> properties`;
+          if (searchInfo.keywords) {
+            infoText += ` for "<em>${searchInfo.keywords}</em>"`;
+          }
+          if (searchInfo.filters) {
+            infoText += ` with ${searchInfo.filters}`;
+          }
+          resultsCount.textContent = properties.length;
+          searchInfoDiv.innerHTML = `
+                    <i class="fas fa-info-circle"></i> 
+                    <span id="results-text">${infoText}</span>
+                `;
+          searchInfoDiv.style.display = "block";
+        } else {
+          searchInfoDiv.style.display = "none";
+        }
+
+        // Clear grid
+        propertiesGrid.innerHTML = "";
+
+        // Create property cards
+        properties.forEach((property) => {
+          const propertyCard = createPropertyCard(property);
+          propertiesGrid.appendChild(propertyCard);
+        });
+
+        // Add event listeners for details buttons and favorites
+        document.querySelectorAll(".btn-details").forEach((button) => {
+          button.addEventListener("click", function () {
+            const propertyId = this.dataset.id;
+            window.location.href = `property_details.html?id=${propertyId}`;
+          });
+        });
+
+        document.querySelectorAll(".btn-favorite").forEach((button) => {
+          button.addEventListener("click", function () {
+            toggleFavorite(this, property.id);
+          });
+        });
+      }
+
+      function createPropertyCard(property) {
+        const propertyCard = document.createElement("div");
+        propertyCard.className = "property-card";
+
+        // Format price
+        const formattedPrice = new Intl.NumberFormat("en-US", {
+          style: "currency",
+          currency: "USD",
+          minimumFractionDigits: 0,
+        }).format(property.rent_amount);
+
+        // Handle multiple images - OPTIMIZED FOR 5-20 IMAGES
+        let primaryImageSrc =
+          "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80";
+        let imageGalleryHtml = "";
+        let totalImages = property.image_count || 0;
+
+        // Debug: Log images for first property
+        if (property.images && totalImages > 0) {
+          console.log(
+            `Property ${property.id} has ${totalImages} images:`,
+            property.images.map((img) => img.path)
+          );
+        }
+
+        if (property.images && property.images.length > 0) {
+          // Use primary image or first image
+          primaryImageSrc = property.primary_image || property.images[0].path;
+
+          // Create compact gallery for 5-20 images
+          if (property.images.length > 1) {
+            // Show first 3 thumbnails + count indicator
+            const galleryImages = property.images.slice(0, 3);
+            const remainingCount = property.images.length - 3;
+
+            imageGalleryHtml = `
+                <div class="image-gallery">
+                    ${galleryImages
+                      .map(
+                        (img, index) => `
+                        <div class="gallery-thumb" style="position: relative;">
+                            <img src="${img.path}" alt="Gallery ${index + 1}" 
+                                 style="width: 50px; height: 35px; object-fit: cover; border-radius: 3px; cursor: pointer; border: 2px solid ${
+                                   img.is_primary ? "#ff6b6b" : "transparent"
+                                 };"
+                                 onerror="this.style.display='none'; this.parentElement.style.display='none';"
+                                 onclick="setPrimaryImage(this.src, ${
+                                   property.id
+                                 })">
+                        </div>
+                    `
+                      )
+                      .join("")}
+                    ${
+                      remainingCount > 0
+                        ? `
+                        <div class="gallery-remaining" style="width: 50px; height: 35px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 3px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.75rem; font-weight: bold;"
+                             onclick="showAllImages(${property.id}, ${totalImages})" title="View all ${totalImages} photos">
+                            +${remainingCount}
+                        </div>
+                    `
+                        : ""
+                    }
+                </div>
+            `;
+          }
+        }
+
+        // Amenities
+        let amenitiesHtml = "";
+        if (property.amenities && property.amenities.trim()) {
+          const amenities = property.amenities
+            .split(",")
+            .map((a) => a.trim())
+            .filter((a) => a);
+          // Show only first 3 amenities to save space
+          const displayAmenities = amenities.slice(0, 3);
+          amenitiesHtml = displayAmenities
+            .map((amenity) => `<span class="amenity-tag">${amenity}</span>`)
+            .join("");
+
+          // Add "more" indicator if needed
+          if (amenities.length > 3) {
+            amenitiesHtml += `<span class="amenity-tag" style="background: #f0f0f0; color: #666;">+${
+              amenities.length - 3
+            }</span>`;
+          }
+        }
+
+        // Image count badge
+        const imageCountBadge =
+          totalImages > 0
+            ? `
+        <div class="image-count-badge">
+            <i class="fas fa-images"></i> ${totalImages}
+        </div>
+    `
+            : "";
+
+        propertyCard.innerHTML = `
+        <div class="property-image-wrapper">
+            <div class="property-image" style="position: relative; height: 200px;">
+                <img src="${primaryImageSrc}" alt="${
+          property.title || "Property"
+        }" 
+                     style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px 10px 0 0;"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="property-image-placeholder" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: none; align-items: center; justify-content: center; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); color: #6c757d; border-radius: 10px 10px 0 0;">
+                    <i class="fas fa-image" style="font-size: 3rem; color: #adb5bd;"></i>
+                </div>
+                ${imageCountBadge}
+                ${imageGalleryHtml}
+            </div>
+        </div>
+        <div class="property-content">
+            <div class="property-price">${formattedPrice}<span>/month</span></div>
+            <h3 class="property-title">${
+              property.title || "Untitled Property"
+            }</h3>
+            <p class="property-address" style="font-size: 0.9rem; color: #7f8c8d; margin-bottom: 0.75rem;">
+                <i class="fas fa-map-marker-alt"></i> 
+                ${property.address || ""}${
+          property.city ? ", " + property.city : ""
+        }${property.state ? ", " + property.state : ""} ${
+          property.zip_code || ""
+        }
+            </p>
+            <div class="property-features" style="margin-bottom: 0.75rem;">
+                <div class="property-feature" style="margin-right: 1rem;"><i class="fas fa-bed"></i> ${
+                  property.bedrooms || 0
+                } beds</div>
+                <div class="property-feature" style="margin-right: 1rem;"><i class="fas fa-bath"></i> ${
+                  property.bathrooms || 0
+                } baths</div>
+                ${
+                  property.square_feet
+                    ? `<div class="property-feature"><i class="fas fa-ruler-combined"></i> ${property.square_feet} sqft</div>`
+                    : ""
+                }
+            </div>
+            <div class="property-description" style="font-size: 0.85rem; color: #666; line-height: 1.4; margin-bottom: 0.75rem; max-height: 2.8em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">
+                ${property.description || "No description available."}
+            </div>
+            ${
+              amenitiesHtml
+                ? `<div class="property-amenities" style="margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.25rem;">${amenitiesHtml}</div>`
+                : ""
+            }
+            <div class="property-actions" style="display: flex; gap: 0.5rem;">
+                <button class="btn-details" data-id="${
+                  property.id
+                }" style="flex: 1; padding: 0.5rem;">
+                    <i class="fas fa-eye"></i> View Details
+                </button>
+                <button class="btn-favorite" data-id="${
+                  property.id
+                }" title="Add to favorites" style="width: 40px; height: 40px; padding: 0; border: 1px solid #ddd; background: #f8f9fa; border-radius: 5px;">
+                    <i class="far fa-heart"></i>
+                </button>
+            </div>
+        </div>
+    `;
+
+        return propertyCard;
+      }
+
+      // Enhanced gallery functions
+      function setPrimaryImage(imageSrc, propertyId) {
+        console.log(
+          `Setting primary image for property ${propertyId}:`,
+          imageSrc
+        );
+        // In a full implementation, this would update the main image display
+        // For now, just log the action
+      }
+
+      function showAllImages(propertyId, totalImages) {
+        console.log(
+          `Opening gallery for property ${propertyId} with ${totalImages} photos`
+        );
+
+        // Simple alert for now - in production, this would open a lightbox/modal
+        alert(
+          `📷 Gallery for Property #${propertyId}\n\nOpening ${totalImages} photos in full view...`
+        );
+
+        // You could redirect to a dedicated gallery page:
+        // window.location.href = `property_gallery.html?id=${propertyId}`;
+      }
+
+      function toggleFavorite(button, propertyId) {
+        const heartIcon = button.querySelector("i");
+        const isFavorited = button.classList.contains("active");
+
+        if (isFavorited) {
+          button.classList.remove("active");
+          heartIcon.classList.remove("fas");
+          heartIcon.classList.add("far");
+          // Here you would call remove_from_wishlist API
+          console.log("Removed from favorites:", propertyId);
+        } else {
+          button.classList.add("active");
+          heartIcon.classList.remove("far");
+          heartIcon.classList.add("fas");
+          // Here you would call add_to_wishlist API
+          console.log("Added to favorites:", propertyId);
+        }
+      }
     </script>
-</body>
+  </body>
 </html>
