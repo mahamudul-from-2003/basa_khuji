@@ -642,3 +642,14 @@
 Stack trace:
 #0 {main}
   thrown in C:\xampp\htdocs\basa_khuji\fetch_properties.php on line 193
+[23-Sep-2025 06:09:13 Europe/Berlin] === PROCESS REQUEST ===
+[23-Sep-2025 06:09:13 Europe/Berlin] Method: POST
+[23-Sep-2025 06:09:13 Europe/Berlin] POST Data Received: Array
+(
+    [action] => login
+    [email] => tamimjustcse21@gmail.com
+    [password] => 12345678
+)
+
+[23-Sep-2025 06:09:13 Europe/Berlin] Attempting login for: tamimjustcse21@gmail.com
+[23-Sep-2025 06:09:13 Europe/Berlin] ✅ Login successful for: tamimjustcse21@gmail.com (Display name: Tamim)

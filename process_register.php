@@ -231,7 +231,7 @@ try {
 1. Check if MySQL is running in XAMPP
 2. Default XAMPP uses: username='root', password='' (empty)
 3. If you set a password, update the PHP file
-4. Try accessing phpMyAdmin at: http://192.168.0.102/phpmyadmin");
+4. Try accessing phpMyAdmin at: http://192.168.28.165/phpmyadmin");
         } else {
             throw new Exception($error_msg);
         }
